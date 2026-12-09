@@ -112,7 +112,6 @@ docs/Model/AwardGiveawayEffectProps.md
 docs/Model/AwardItemBlock.md
 docs/Model/AwardLoyaltyPointsAllItemsTarget.md
 docs/Model/AwardLoyaltyPointsBlock.md
-docs/Model/AwardLoyaltyPointsBlock1Program.md
 docs/Model/AwardLoyaltyPointsBlock1Value.md
 docs/Model/AwardLoyaltyPointsBundleTarget.md
 docs/Model/AwardLoyaltyPointsCartTarget.md
@@ -217,12 +216,14 @@ docs/Model/ChangeProfilePassword.md
 docs/Model/CheckAchievementBlock.md
 docs/Model/CheckAttributeBlock.md
 docs/Model/CheckAttributeBlockBase.md
+docs/Model/CheckAttributeBlockBase1End.md
+docs/Model/CheckAttributeBlockBase1Start.md
 docs/Model/CheckAudienceBlock.md
 docs/Model/CheckBudgetBlock.md
 docs/Model/CheckCouponBlock.md
 docs/Model/CheckEventBlock.md
+docs/Model/CheckEventBlockBase.md
 docs/Model/CheckLoyaltyBalanceBlock.md
-docs/Model/CheckLoyaltyBalanceBlock1Program.md
 docs/Model/CheckLoyaltyCardBlock.md
 docs/Model/CheckReferralBlock.md
 docs/Model/CheckTierBlock.md
@@ -231,6 +232,7 @@ docs/Model/Collection.md
 docs/Model/CollectionItem.md
 docs/Model/CollectionWithoutPayload.md
 docs/Model/ConfirmRisksRequest.md
+docs/Model/ConnectedToSessionCheckEventBlock.md
 docs/Model/Coupon.md
 docs/Model/CouponCodeExpiringNotification.md
 docs/Model/CouponCodeExpiringNotificationData.md
@@ -558,6 +560,8 @@ docs/Model/ListCampaignStoreBudgetsStore.md
 docs/Model/ListCatalogItems200Response.md
 docs/Model/ListCheckAttributeBlock.md
 docs/Model/ListExperiments200Response.md
+docs/Model/ListExportJobLogs.md
+docs/Model/ListExportJobs.md
 docs/Model/ListGiveawaysPool200Response.md
 docs/Model/ListStores200Response.md
 docs/Model/ListWithCountCheckAttributeBlock.md
@@ -602,6 +606,7 @@ docs/Model/LoyaltyPointsPendingToActiveNotification.md
 docs/Model/LoyaltyPointsPendingToActiveNotificationPolicy.md
 docs/Model/LoyaltyProgram.md
 docs/Model/LoyaltyProgramBalance.md
+docs/Model/LoyaltyProgramBlockReference.md
 docs/Model/LoyaltyProgramEntity.md
 docs/Model/LoyaltyProgramLedgers.md
 docs/Model/LoyaltyProgramTransaction.md
@@ -622,6 +627,7 @@ docs/Model/MCPOAuthTokenRequest.md
 docs/Model/ManagementKey.md
 docs/Model/ManagerConfig.md
 docs/Model/MapSelectorStep.md
+docs/Model/MaskedTime.md
 docs/Model/MessageLogEntries.md
 docs/Model/MessageLogEntry.md
 docs/Model/MessageLogRequest.md
@@ -718,6 +724,7 @@ docs/Model/NewWebhook.md
 docs/Model/Notification.md
 docs/Model/NotificationActivation.md
 docs/Model/NotificationListItem.md
+docs/Model/OfTypeCheckEventBlock.md
 docs/Model/OktaEvent.md
 docs/Model/OktaEventPayload.md
 docs/Model/OktaEventPayloadData.md
@@ -772,7 +779,6 @@ docs/Model/ProfileAudiencesChanges.md
 docs/Model/ProjectedTier.md
 docs/Model/PromoteExperiment.md
 docs/Model/RedeemLoyaltyPointsBlock.md
-docs/Model/RedeemLoyaltyPointsBlock1Program.md
 docs/Model/RedeemLoyaltyPointsBlock1Value.md
 docs/Model/RedeemReferralEffectProps.md
 docs/Model/RedeemableCoupon.md
@@ -971,10 +977,8 @@ docs/Model/UpdateExportJob.md
 docs/Model/UpdateLoyaltyCard.md
 docs/Model/UpdateLoyaltyCardRequest.md
 docs/Model/UpdateLoyaltyPointsExpiryBlock.md
-docs/Model/UpdateLoyaltyPointsExpiryBlock1Program.md
 docs/Model/UpdateLoyaltyProgram.md
 docs/Model/UpdateLoyaltyProgramMembershipBlock.md
-docs/Model/UpdateLoyaltyProgramMembershipBlock1Program.md
 docs/Model/UpdateLoyaltyProgramTier.md
 docs/Model/UpdatePicklist.md
 docs/Model/UpdatePriceType.md
@@ -1006,6 +1010,8 @@ docs/Model/WebhookBlockReference.md
 docs/Model/WebhookWithOutgoingIntegrationDetails.md
 docs/Model/WillAwardGiveawayEffectProps.md
 docs/Model/WithinCheckAttributeBlock.md
+docs/Model/WithinCheckAttributeBlock1End.md
+docs/Model/WithinCheckAttributeBlock1Start.md
 example.php
 git_push.sh
 lib/Api/IntegrationApi.php
@@ -1111,7 +1117,6 @@ lib/Model/AwardGiveawayEffectProps.php
 lib/Model/AwardItemBlock.php
 lib/Model/AwardLoyaltyPointsAllItemsTarget.php
 lib/Model/AwardLoyaltyPointsBlock.php
-lib/Model/AwardLoyaltyPointsBlock1Program.php
 lib/Model/AwardLoyaltyPointsBlock1Value.php
 lib/Model/AwardLoyaltyPointsBundleTarget.php
 lib/Model/AwardLoyaltyPointsCartTarget.php
@@ -1216,12 +1221,14 @@ lib/Model/ChangeProfilePassword.php
 lib/Model/CheckAchievementBlock.php
 lib/Model/CheckAttributeBlock.php
 lib/Model/CheckAttributeBlockBase.php
+lib/Model/CheckAttributeBlockBase1End.php
+lib/Model/CheckAttributeBlockBase1Start.php
 lib/Model/CheckAudienceBlock.php
 lib/Model/CheckBudgetBlock.php
 lib/Model/CheckCouponBlock.php
 lib/Model/CheckEventBlock.php
+lib/Model/CheckEventBlockBase.php
 lib/Model/CheckLoyaltyBalanceBlock.php
-lib/Model/CheckLoyaltyBalanceBlock1Program.php
 lib/Model/CheckLoyaltyCardBlock.php
 lib/Model/CheckReferralBlock.php
 lib/Model/CheckTierBlock.php
@@ -1230,6 +1237,7 @@ lib/Model/Collection.php
 lib/Model/CollectionItem.php
 lib/Model/CollectionWithoutPayload.php
 lib/Model/ConfirmRisksRequest.php
+lib/Model/ConnectedToSessionCheckEventBlock.php
 lib/Model/Coupon.php
 lib/Model/CouponCodeExpiringNotification.php
 lib/Model/CouponCodeExpiringNotificationData.php
@@ -1557,6 +1565,8 @@ lib/Model/ListCampaignStoreBudgetsStore.php
 lib/Model/ListCatalogItems200Response.php
 lib/Model/ListCheckAttributeBlock.php
 lib/Model/ListExperiments200Response.php
+lib/Model/ListExportJobLogs.php
+lib/Model/ListExportJobs.php
 lib/Model/ListGiveawaysPool200Response.php
 lib/Model/ListStores200Response.php
 lib/Model/ListWithCountCheckAttributeBlock.php
@@ -1601,6 +1611,7 @@ lib/Model/LoyaltyPointsPendingToActiveNotification.php
 lib/Model/LoyaltyPointsPendingToActiveNotificationPolicy.php
 lib/Model/LoyaltyProgram.php
 lib/Model/LoyaltyProgramBalance.php
+lib/Model/LoyaltyProgramBlockReference.php
 lib/Model/LoyaltyProgramEntity.php
 lib/Model/LoyaltyProgramLedgers.php
 lib/Model/LoyaltyProgramTransaction.php
@@ -1621,6 +1632,7 @@ lib/Model/MCPOAuthTokenRequest.php
 lib/Model/ManagementKey.php
 lib/Model/ManagerConfig.php
 lib/Model/MapSelectorStep.php
+lib/Model/MaskedTime.php
 lib/Model/MessageLogEntries.php
 lib/Model/MessageLogEntry.php
 lib/Model/MessageLogRequest.php
@@ -1718,6 +1730,7 @@ lib/Model/NewWebhook.php
 lib/Model/Notification.php
 lib/Model/NotificationActivation.php
 lib/Model/NotificationListItem.php
+lib/Model/OfTypeCheckEventBlock.php
 lib/Model/OktaEvent.php
 lib/Model/OktaEventPayload.php
 lib/Model/OktaEventPayloadData.php
@@ -1772,7 +1785,6 @@ lib/Model/ProfileAudiencesChanges.php
 lib/Model/ProjectedTier.php
 lib/Model/PromoteExperiment.php
 lib/Model/RedeemLoyaltyPointsBlock.php
-lib/Model/RedeemLoyaltyPointsBlock1Program.php
 lib/Model/RedeemLoyaltyPointsBlock1Value.php
 lib/Model/RedeemReferralEffectProps.php
 lib/Model/RedeemableCoupon.php
@@ -1971,10 +1983,8 @@ lib/Model/UpdateExportJob.php
 lib/Model/UpdateLoyaltyCard.php
 lib/Model/UpdateLoyaltyCardRequest.php
 lib/Model/UpdateLoyaltyPointsExpiryBlock.php
-lib/Model/UpdateLoyaltyPointsExpiryBlock1Program.php
 lib/Model/UpdateLoyaltyProgram.php
 lib/Model/UpdateLoyaltyProgramMembershipBlock.php
-lib/Model/UpdateLoyaltyProgramMembershipBlock1Program.php
 lib/Model/UpdateLoyaltyProgramTier.php
 lib/Model/UpdatePicklist.php
 lib/Model/UpdatePriceType.php
@@ -2006,6 +2016,8 @@ lib/Model/WebhookBlockReference.php
 lib/Model/WebhookWithOutgoingIntegrationDetails.php
 lib/Model/WillAwardGiveawayEffectProps.php
 lib/Model/WithinCheckAttributeBlock.php
+lib/Model/WithinCheckAttributeBlock1End.php
+lib/Model/WithinCheckAttributeBlock1Start.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
 test/Api/IntegrationApiTest.php
@@ -2106,7 +2118,6 @@ test/Model/AwardGiveawayBlockTest.php
 test/Model/AwardGiveawayEffectPropsTest.php
 test/Model/AwardItemBlockTest.php
 test/Model/AwardLoyaltyPointsAllItemsTargetTest.php
-test/Model/AwardLoyaltyPointsBlock1ProgramTest.php
 test/Model/AwardLoyaltyPointsBlock1ValueTest.php
 test/Model/AwardLoyaltyPointsBlockTest.php
 test/Model/AwardLoyaltyPointsBundleTargetTest.php
@@ -2210,13 +2221,15 @@ test/Model/ChangeLoyaltyTierLevelEffectPropsTest.php
 test/Model/ChangeProfilePasswordTest.php
 test/Model/ChangeTest.php
 test/Model/CheckAchievementBlockTest.php
+test/Model/CheckAttributeBlockBase1EndTest.php
+test/Model/CheckAttributeBlockBase1StartTest.php
 test/Model/CheckAttributeBlockBaseTest.php
 test/Model/CheckAttributeBlockTest.php
 test/Model/CheckAudienceBlockTest.php
 test/Model/CheckBudgetBlockTest.php
 test/Model/CheckCouponBlockTest.php
+test/Model/CheckEventBlockBaseTest.php
 test/Model/CheckEventBlockTest.php
-test/Model/CheckLoyaltyBalanceBlock1ProgramTest.php
 test/Model/CheckLoyaltyBalanceBlockTest.php
 test/Model/CheckLoyaltyCardBlockTest.php
 test/Model/CheckReferralBlockTest.php
@@ -2226,6 +2239,7 @@ test/Model/CollectionItemTest.php
 test/Model/CollectionTest.php
 test/Model/CollectionWithoutPayloadTest.php
 test/Model/ConfirmRisksRequestTest.php
+test/Model/ConnectedToSessionCheckEventBlockTest.php
 test/Model/CouponCodeExpiringNotificationDataTest.php
 test/Model/CouponCodeExpiringNotificationPolicyTest.php
 test/Model/CouponCodeExpiringNotificationTest.php
@@ -2553,6 +2567,8 @@ test/Model/ListCampaignStoreBudgetsTest.php
 test/Model/ListCatalogItems200ResponseTest.php
 test/Model/ListCheckAttributeBlockTest.php
 test/Model/ListExperiments200ResponseTest.php
+test/Model/ListExportJobLogsTest.php
+test/Model/ListExportJobsTest.php
 test/Model/ListGiveawaysPool200ResponseTest.php
 test/Model/ListStores200ResponseTest.php
 test/Model/ListWithCountCheckAttributeBlockTest.php
@@ -2595,6 +2611,7 @@ test/Model/LoyaltyPointsExpiringNotificationTriggerTest.php
 test/Model/LoyaltyPointsPendingToActiveNotificationPolicyTest.php
 test/Model/LoyaltyPointsPendingToActiveNotificationTest.php
 test/Model/LoyaltyProgramBalanceTest.php
+test/Model/LoyaltyProgramBlockReferenceTest.php
 test/Model/LoyaltyProgramEntityTest.php
 test/Model/LoyaltyProgramLedgersTest.php
 test/Model/LoyaltyProgramTest.php
@@ -2617,6 +2634,7 @@ test/Model/MCPOAuthTokenTest.php
 test/Model/ManagementKeyTest.php
 test/Model/ManagerConfigTest.php
 test/Model/MapSelectorStepTest.php
+test/Model/MaskedTimeTest.php
 test/Model/MessageLogEntriesTest.php
 test/Model/MessageLogEntryTest.php
 test/Model/MessageLogRequestTest.php
@@ -2713,6 +2731,7 @@ test/Model/NewWebhookTest.php
 test/Model/NotificationActivationTest.php
 test/Model/NotificationListItemTest.php
 test/Model/NotificationTest.php
+test/Model/OfTypeCheckEventBlockTest.php
 test/Model/OktaEventPayloadDataTest.php
 test/Model/OktaEventPayloadTest.php
 test/Model/OktaEventTargetTest.php
@@ -2766,7 +2785,6 @@ test/Model/ProductUnitAnalyticsTotalsTest.php
 test/Model/ProfileAudiencesChangesTest.php
 test/Model/ProjectedTierTest.php
 test/Model/PromoteExperimentTest.php
-test/Model/RedeemLoyaltyPointsBlock1ProgramTest.php
 test/Model/RedeemLoyaltyPointsBlock1ValueTest.php
 test/Model/RedeemLoyaltyPointsBlockTest.php
 test/Model/RedeemReferralEffectPropsTest.php
@@ -2965,9 +2983,7 @@ test/Model/UpdateExperimentVariantTest.php
 test/Model/UpdateExportJobTest.php
 test/Model/UpdateLoyaltyCardRequestTest.php
 test/Model/UpdateLoyaltyCardTest.php
-test/Model/UpdateLoyaltyPointsExpiryBlock1ProgramTest.php
 test/Model/UpdateLoyaltyPointsExpiryBlockTest.php
-test/Model/UpdateLoyaltyProgramMembershipBlock1ProgramTest.php
 test/Model/UpdateLoyaltyProgramMembershipBlockTest.php
 test/Model/UpdateLoyaltyProgramTest.php
 test/Model/UpdateLoyaltyProgramTierTest.php
@@ -3000,4 +3016,6 @@ test/Model/WebhookBlockReferenceTest.php
 test/Model/WebhookTest.php
 test/Model/WebhookWithOutgoingIntegrationDetailsTest.php
 test/Model/WillAwardGiveawayEffectPropsTest.php
+test/Model/WithinCheckAttributeBlock1EndTest.php
+test/Model/WithinCheckAttributeBlock1StartTest.php
 test/Model/WithinCheckAttributeBlockTest.php

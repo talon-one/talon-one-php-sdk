@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **type** | **string** | Identifies the block variant and determines which additional properties are present in it. |
 **tags** | **string[]** | Semantic labels attached to this block. | [optional] [readonly]
 **name** | **string** | The human-readable label attached to the awarded points. |
-**program** | [**\TalonOne\Client\Model\AwardLoyaltyPointsBlock1Program**](AwardLoyaltyPointsBlock1Program.md) |  |
+**program** | [**\TalonOne\Client\Model\LoyaltyProgramBlockReference**](LoyaltyProgramBlockReference.md) | The loyalty program points are added to. |
 **recipient** | **string** | The customer profile that receives the points. &#x60;Current&#x60; targets the customer in the current session; &#x60;Advocate&#x60; targets the person who invited their friend via referral program. |
 **subledger** | **string** | The name of the subledger to add points to. Can be empty if this block adds points to the loyalty program&#39;s main ledger instead of a subledger. |
 **target** | [**\TalonOne\Client\Model\AwardLoyaltyPointsTarget**](AwardLoyaltyPointsTarget.md) |  |
