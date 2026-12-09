@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **operator** | **string** | An indicator of how the block compares its elements. |
 **subledger** | **string** | The name of the subledger to check a customer&#39;s tier in. Can be empty if this block checks the loyalty program&#39;s main ledger instead of a subledger. A subledger can only be used when the loyalty program that the tier is in has subledgers enabled. To specify the main ledger, provide an empty string (\&quot;\&quot;). |
 **tier** | [**\TalonOne\Client\Model\TierBlockReference**](TierBlockReference.md) | The tier to check for. |
+**program** | [**\TalonOne\Client\Model\LoyaltyProgramBlockReference**](LoyaltyProgramBlockReference.md) | The loyalty program to which the the tier belongs. | [optional] [readonly]
 **onFailure** | [**\TalonOne\Client\Model\Block[]**](Block.md) | Promotion blocks evaluated when this block fails or returns false. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
