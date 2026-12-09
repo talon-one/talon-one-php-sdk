@@ -1,4 +1,4 @@
-# LoyaltyProgramBlockReference
+# RedeemLoyaltyPointsBlock1Program
 
 ## Properties
 

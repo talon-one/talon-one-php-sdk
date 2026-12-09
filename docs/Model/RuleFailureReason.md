@@ -20,10 +20,5 @@ Name | Type | Description | Notes
 **details** | **string** | More details about the failure. | [optional]
 **evaluationGroupID** | **int** | The ID of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation). | [optional]
 **evaluationGroupMode** | **string** | The evaluation mode of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation). | [optional]
-**budgetAction** | **string** | The limitable action of the budget limit that was reached. | [optional]
-**budgetLimit** | **float** | The configured budget limit that was reached. | [optional]
-**budgetCounter** | **float** | The value of the budget counter at the time the limit was reached. | [optional]
-**budgetDelta** | **float** | The value that the budget counter was about to be increased by when the budget limit was reached. Adding this value to &#x60;budgetCounter&#x60; will exceed &#x60;budgetLimit&#x60;. | [optional]
-**budgetEntities** | **string[]** | The entities that the reached budget limit applies to. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

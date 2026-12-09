@@ -21,7 +21,6 @@ Name | Type | Description | Notes
 **attributesSettings** | [**\TalonOne\Client\Model\AttributesSettings**](AttributesSettings.md) |  | [optional]
 **sandbox** | **bool** | Indicates if this is a live or sandbox Application. | [optional]
 **enablePartialDiscounts** | **bool** | Indicates if this Application supports partial discounts. | [optional]
-**enablePartialDiscountsForCascadingDiscounts** | **bool** | Indicates whether the Application supports partial discounts when cascading discounts are enabled. Has no effect unless both &#x60;enablePartialDiscounts&#x60; and &#x60;enableCascadingDiscounts&#x60; are set to &#x60;true&#x60;. | [optional]
 **defaultDiscountAdditionalCostPerItemScope** | **string** | The default scope to apply &#x60;setDiscountPerItem&#x60; effects on if no scope was provided with the effect. | [optional]
 **defaultEvaluationGroupId** | **int** | The ID of the default campaign evaluation group to which new campaigns will be added unless a different group is selected when creating the campaign. | [optional]
 **defaultCartItemFilterId** | **int** | The ID of the default Cart-Item-Filter for this application. | [optional]

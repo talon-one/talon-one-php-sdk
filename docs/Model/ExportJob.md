@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **timezone** | **string** | A string containing an IANA timezone descriptor. | [optional] [default to 'UTC']
 **enabled** | **bool** | Whether the export job is enabled. | [optional] [default to false]
 **allowConcurrentRuns** | **bool** | Whether to allow concurrent runs of the job. | [optional] [default to false]
+**overrideFilename** | **string** | Filename that replaces the generated export filename, without extension. | [optional]
 **id** | **int** | The internal ID of this entity. |
 **accountId** | **int** | The ID of the account that owns this entity. |
 **status** | [**\TalonOne\Client\Model\ExportJobStatus**](ExportJobStatus.md) |  |
