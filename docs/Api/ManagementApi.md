@@ -850,7 +850,7 @@ createCampaign($applicationId, $newCampaign): \TalonOne\Client\Model\Campaign
 
 Create campaign
 
-Create a campaign. A campaign is part of an Application and contains a set of rules.  You can use this endpoint along with [structured rulesets](https://docs.talon.one/management-api#tag/Campaigns/operation/createRulesetV2) to set up a campaign programmatically. See our [tutorial](https://docs.talon.one/docs/dev/tutorials/create-campaign-structured-ruleset).
+Create a campaign. A campaign is part of an Application and contains a set of rules.
 
 ### Example
 
@@ -1565,7 +1565,7 @@ createRulesetV2($applicationId, $campaignId, $rulesetV2): \TalonOne\Client\Model
 
 Create ruleset (V2)
 
-Create a ruleset from promotion and strikethrough rules in a structured JSON block format. A ruleset is a revision of all the rules of a campaign. Only the first block of a rule can be a condition. Every other block must be an effect.  You can use this endpoint to set up a campaign programmatically. See our [tutorial](https://docs.talon.one/docs/dev/tutorials/create-campaign-structured-ruleset).
+Create a ruleset from promotion and strikethrough rules in the V2 JSON block format. A ruleset is a revision of all the rules of a campaign.  Only the first block of a rule can be a condition. Every other block must be an effect.
 
 ### Example
 
@@ -1588,7 +1588,7 @@ $apiInstance = new TalonOne\Client\Api\ManagementApi(
 );
 $applicationId = 56; // int | The ID of the Application. It is displayed in your Talon.One deployment URL.
 $campaignId = 56; // int | The ID of the campaign. It is displayed in your Talon.One deployment URL.
-$rulesetV2 = {promotionRules=[{title=Gold plan sign-up, blocks=[{type=checkEvent, operator=ofType, eventType=signup_completed, matchers=[{type=checkAttribute, attribute=plan, operator=equals, value=gold}]}]}]}; // \TalonOne\Client\Model\RulesetV2 | body
+$rulesetV2 = new \TalonOne\Client\Model\RulesetV2(); // \TalonOne\Client\Model\RulesetV2 | body
 
 try {
     $result = $apiInstance->createRulesetV2($applicationId, $campaignId, $rulesetV2);
