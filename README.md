@@ -977,8 +977,8 @@ Class | Method | HTTP request | Description
 - [ListStores200Response](docs/Model/ListStores200Response.md)
 - [ListWithCountCheckAttributeBlock](docs/Model/ListWithCountCheckAttributeBlock.md)
 - [LocationCheckAttributeBlock](docs/Model/LocationCheckAttributeBlock.md)
-- [LocationCheckAttributeBlock1Values](docs/Model/LocationCheckAttributeBlock1Values.md)
-- [LocationCheckAttributeBlock1ValuesOneOfInner](docs/Model/LocationCheckAttributeBlock1ValuesOneOfInner.md)
+- [LocationCheckAttributeBlockValues](docs/Model/LocationCheckAttributeBlockValues.md)
+- [LocationCheckAttributeBlockValuesOneOfInner](docs/Model/LocationCheckAttributeBlockValuesOneOfInner.md)
 - [LoginParams](docs/Model/LoginParams.md)
 - [Loyalty](docs/Model/Loyalty.md)
 - [LoyaltyAddedDeductedPointsBalancesNotification](docs/Model/LoyaltyAddedDeductedPointsBalancesNotification.md)
@@ -1421,8 +1421,8 @@ Class | Method | HTTP request | Description
 - [WebhookWithOutgoingIntegrationDetails](docs/Model/WebhookWithOutgoingIntegrationDetails.md)
 - [WillAwardGiveawayEffectProps](docs/Model/WillAwardGiveawayEffectProps.md)
 - [WithinCheckAttributeBlock](docs/Model/WithinCheckAttributeBlock.md)
-- [WithinCheckAttributeBlock1End](docs/Model/WithinCheckAttributeBlock1End.md)
-- [WithinCheckAttributeBlock1Start](docs/Model/WithinCheckAttributeBlock1Start.md)
+- [WithinCheckAttributeBlockEnd](docs/Model/WithinCheckAttributeBlockEnd.md)
+- [WithinCheckAttributeBlockStart](docs/Model/WithinCheckAttributeBlockStart.md)
 
 ## Authorization
 

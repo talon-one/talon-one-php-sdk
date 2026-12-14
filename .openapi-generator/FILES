@@ -566,8 +566,8 @@ docs/Model/ListGiveawaysPool200Response.md
 docs/Model/ListStores200Response.md
 docs/Model/ListWithCountCheckAttributeBlock.md
 docs/Model/LocationCheckAttributeBlock.md
-docs/Model/LocationCheckAttributeBlock1Values.md
-docs/Model/LocationCheckAttributeBlock1ValuesOneOfInner.md
+docs/Model/LocationCheckAttributeBlockValues.md
+docs/Model/LocationCheckAttributeBlockValuesOneOfInner.md
 docs/Model/LoginParams.md
 docs/Model/Loyalty.md
 docs/Model/LoyaltyAddedDeductedPointsBalancesNotification.md
@@ -1010,8 +1010,8 @@ docs/Model/WebhookBlockReference.md
 docs/Model/WebhookWithOutgoingIntegrationDetails.md
 docs/Model/WillAwardGiveawayEffectProps.md
 docs/Model/WithinCheckAttributeBlock.md
-docs/Model/WithinCheckAttributeBlock1End.md
-docs/Model/WithinCheckAttributeBlock1Start.md
+docs/Model/WithinCheckAttributeBlockEnd.md
+docs/Model/WithinCheckAttributeBlockStart.md
 example.php
 git_push.sh
 lib/Api/IntegrationApi.php
@@ -1571,8 +1571,8 @@ lib/Model/ListGiveawaysPool200Response.php
 lib/Model/ListStores200Response.php
 lib/Model/ListWithCountCheckAttributeBlock.php
 lib/Model/LocationCheckAttributeBlock.php
-lib/Model/LocationCheckAttributeBlock1Values.php
-lib/Model/LocationCheckAttributeBlock1ValuesOneOfInner.php
+lib/Model/LocationCheckAttributeBlockValues.php
+lib/Model/LocationCheckAttributeBlockValuesOneOfInner.php
 lib/Model/LoginParams.php
 lib/Model/Loyalty.php
 lib/Model/LoyaltyAddedDeductedPointsBalancesNotification.php
@@ -2016,8 +2016,8 @@ lib/Model/WebhookBlockReference.php
 lib/Model/WebhookWithOutgoingIntegrationDetails.php
 lib/Model/WillAwardGiveawayEffectProps.php
 lib/Model/WithinCheckAttributeBlock.php
-lib/Model/WithinCheckAttributeBlock1End.php
-lib/Model/WithinCheckAttributeBlock1Start.php
+lib/Model/WithinCheckAttributeBlockEnd.php
+lib/Model/WithinCheckAttributeBlockStart.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
 test/Api/IntegrationApiTest.php
@@ -2572,9 +2572,9 @@ test/Model/ListExportJobsTest.php
 test/Model/ListGiveawaysPool200ResponseTest.php
 test/Model/ListStores200ResponseTest.php
 test/Model/ListWithCountCheckAttributeBlockTest.php
-test/Model/LocationCheckAttributeBlock1ValuesOneOfInnerTest.php
-test/Model/LocationCheckAttributeBlock1ValuesTest.php
 test/Model/LocationCheckAttributeBlockTest.php
+test/Model/LocationCheckAttributeBlockValuesOneOfInnerTest.php
+test/Model/LocationCheckAttributeBlockValuesTest.php
 test/Model/LoginParamsTest.php
 test/Model/LoyaltyAddedDeductedPointsBalancesNotificationPolicyTest.php
 test/Model/LoyaltyAddedDeductedPointsBalancesNotificationTest.php
@@ -3016,6 +3016,6 @@ test/Model/WebhookBlockReferenceTest.php
 test/Model/WebhookTest.php
 test/Model/WebhookWithOutgoingIntegrationDetailsTest.php
 test/Model/WillAwardGiveawayEffectPropsTest.php
-test/Model/WithinCheckAttributeBlock1EndTest.php
-test/Model/WithinCheckAttributeBlock1StartTest.php
+test/Model/WithinCheckAttributeBlockEndTest.php
+test/Model/WithinCheckAttributeBlockStartTest.php
 test/Model/WithinCheckAttributeBlockTest.php

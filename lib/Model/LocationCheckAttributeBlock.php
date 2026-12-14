@@ -35,6 +35,7 @@ use \TalonOne\Client\ObjectSerializer;
  * LocationCheckAttributeBlock Class Doc Comment
  *
  * @category Class
+ * @description A block variant of &#x60;CheckAttributeBlock&#x60; for operators that check whether a geographical location is inside a set of geometric areas.
  * @package  TalonOne\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -65,22 +66,8 @@ class LocationCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonS
      * @var string[]
      */
     protected static $openAPITypes = [
-        'id' => 'string',
-        'type' => 'string',
-        'tags' => 'string[]',
         'operator' => 'string',
-        'attribute' => 'mixed',
-        'value' => 'mixed',
-        'min' => 'mixed',
-        'max' => 'mixed',
-        'start' => '\TalonOne\Client\Model\CheckAttributeBlockBase1Start',
-        'end' => '\TalonOne\Client\Model\CheckAttributeBlockBase1End',
-        'startInclusive' => 'bool',
-        'endInclusive' => 'bool',
-        'timezoneInsensitive' => 'bool',
-        'values' => '\TalonOne\Client\Model\LocationCheckAttributeBlock1Values',
-        'count' => 'mixed',
-        'onFailure' => '\TalonOne\Client\Model\Block[]'
+        'values' => '\TalonOne\Client\Model\LocationCheckAttributeBlockValues'
     ];
 
     /**
@@ -91,22 +78,8 @@ class LocationCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonS
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'id' => null,
-        'type' => null,
-        'tags' => null,
         'operator' => null,
-        'attribute' => null,
-        'value' => null,
-        'min' => null,
-        'max' => null,
-        'start' => null,
-        'end' => null,
-        'startInclusive' => null,
-        'endInclusive' => null,
-        'timezoneInsensitive' => null,
-        'values' => null,
-        'count' => null,
-        'onFailure' => null
+        'values' => null
     ];
 
     /**
@@ -115,22 +88,8 @@ class LocationCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonS
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'id' => false,
-        'type' => false,
-        'tags' => false,
         'operator' => false,
-        'attribute' => true,
-        'value' => true,
-        'min' => true,
-        'max' => true,
-        'start' => false,
-        'end' => false,
-        'startInclusive' => false,
-        'endInclusive' => false,
-        'timezoneInsensitive' => false,
-        'values' => false,
-        'count' => true,
-        'onFailure' => false
+        'values' => false
     ];
 
     /**
@@ -219,22 +178,8 @@ class LocationCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonS
      * @var string[]
      */
     protected static $attributeMap = [
-        'id' => 'id',
-        'type' => 'type',
-        'tags' => 'tags',
         'operator' => 'operator',
-        'attribute' => 'attribute',
-        'value' => 'value',
-        'min' => 'min',
-        'max' => 'max',
-        'start' => 'start',
-        'end' => 'end',
-        'startInclusive' => 'startInclusive',
-        'endInclusive' => 'endInclusive',
-        'timezoneInsensitive' => 'timezoneInsensitive',
-        'values' => 'values',
-        'count' => 'count',
-        'onFailure' => 'onFailure'
+        'values' => 'values'
     ];
 
     /**
@@ -243,22 +188,8 @@ class LocationCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonS
      * @var string[]
      */
     protected static $setters = [
-        'id' => 'setId',
-        'type' => 'setType',
-        'tags' => 'setTags',
         'operator' => 'setOperator',
-        'attribute' => 'setAttribute',
-        'value' => 'setValue',
-        'min' => 'setMin',
-        'max' => 'setMax',
-        'start' => 'setStart',
-        'end' => 'setEnd',
-        'startInclusive' => 'setStartInclusive',
-        'endInclusive' => 'setEndInclusive',
-        'timezoneInsensitive' => 'setTimezoneInsensitive',
-        'values' => 'setValues',
-        'count' => 'setCount',
-        'onFailure' => 'setOnFailure'
+        'values' => 'setValues'
     ];
 
     /**
@@ -267,22 +198,8 @@ class LocationCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonS
      * @var string[]
      */
     protected static $getters = [
-        'id' => 'getId',
-        'type' => 'getType',
-        'tags' => 'getTags',
         'operator' => 'getOperator',
-        'attribute' => 'getAttribute',
-        'value' => 'getValue',
-        'min' => 'getMin',
-        'max' => 'getMax',
-        'start' => 'getStart',
-        'end' => 'getEnd',
-        'startInclusive' => 'getStartInclusive',
-        'endInclusive' => 'getEndInclusive',
-        'timezoneInsensitive' => 'getTimezoneInsensitive',
-        'values' => 'getValues',
-        'count' => 'getCount',
-        'onFailure' => 'getOnFailure'
+        'values' => 'getValues'
     ];
 
     /**
@@ -326,21 +243,8 @@ class LocationCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonS
         return self::$openAPIModelName;
     }
 
-    public const TYPE_CHECK_ATTRIBUTE = 'checkAttribute';
     public const OPERATOR_IN = 'in';
     public const OPERATOR_NOT_IN = 'not(in)';
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getTypeAllowableValues()
-    {
-        return [
-            self::TYPE_CHECK_ATTRIBUTE,
-        ];
-    }
 
     /**
      * Gets allowable values of the enum
@@ -370,22 +274,8 @@ class LocationCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonS
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('id', $data ?? [], null);
-        $this->setIfExists('type', $data ?? [], null);
-        $this->setIfExists('tags', $data ?? [], null);
         $this->setIfExists('operator', $data ?? [], null);
-        $this->setIfExists('attribute', $data ?? [], null);
-        $this->setIfExists('value', $data ?? [], null);
-        $this->setIfExists('min', $data ?? [], null);
-        $this->setIfExists('max', $data ?? [], null);
-        $this->setIfExists('start', $data ?? [], null);
-        $this->setIfExists('end', $data ?? [], null);
-        $this->setIfExists('startInclusive', $data ?? [], null);
-        $this->setIfExists('endInclusive', $data ?? [], null);
-        $this->setIfExists('timezoneInsensitive', $data ?? [], null);
         $this->setIfExists('values', $data ?? [], null);
-        $this->setIfExists('count', $data ?? [], null);
-        $this->setIfExists('onFailure', $data ?? [], null);
     }
 
     /**
@@ -415,21 +305,6 @@ class LocationCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonS
     {
         $invalidProperties = [];
 
-        if ($this->container['type'] === null) {
-            $invalidProperties[] = "'type' can't be null";
-        }
-        $allowedValues = $this->getTypeAllowableValues();
-        if (!is_null($this->container['type']) && !in_array($this->container['type'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'type', must be one of '%s'",
-                $this->container['type'],
-                implode("', '", $allowedValues)
-            );
-        }
-
-        if ($this->container['operator'] === null) {
-            $invalidProperties[] = "'operator' can't be null";
-        }
         $allowedValues = $this->getOperatorAllowableValues();
         if (!is_null($this->container['operator']) && !in_array($this->container['operator'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -439,9 +314,6 @@ class LocationCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonS
             );
         }
 
-        if ($this->container['attribute'] === null && !$this->isNullableSetToNull('attribute')) {
-            $invalidProperties[] = "'attribute' is required";
-        }
         if ($this->container['values'] === null) {
             $invalidProperties[] = "'values' can't be null";
         }
@@ -461,100 +333,9 @@ class LocationCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonS
 
 
     /**
-     * Gets id
-     *
-     * @return string|null
-     */
-    public function getId()
-    {
-        return $this->container['id'];
-    }
-
-    /**
-     * Sets id
-     *
-     * @param string|null $id Unique identifier for this block.
-     *
-     * @return self
-     */
-    public function setId($id)
-    {
-        if (is_null($id)) {
-            throw new \InvalidArgumentException('non-nullable id cannot be null');
-        }
-        $this->container['id'] = $id;
-
-        return $this;
-    }
-
-    /**
-     * Gets type
-     *
-     * @return string
-     */
-    public function getType()
-    {
-        return $this->container['type'];
-    }
-
-    /**
-     * Sets type
-     *
-     * @param string $type A block discriminator of type `checkAttribute`.
-     *
-     * @return self
-     */
-    public function setType($type)
-    {
-        if (is_null($type)) {
-            throw new \InvalidArgumentException('non-nullable type cannot be null');
-        }
-        $allowedValues = $this->getTypeAllowableValues();
-        if (!in_array($type, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'type', must be one of '%s'",
-                    $type,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
-        $this->container['type'] = $type;
-
-        return $this;
-    }
-
-    /**
-     * Gets tags
-     *
-     * @return string[]|null
-     */
-    public function getTags()
-    {
-        return $this->container['tags'];
-    }
-
-    /**
-     * Sets tags
-     *
-     * @param string[]|null $tags Semantic labels attached to this block.
-     *
-     * @return self
-     */
-    public function setTags($tags)
-    {
-        if (is_null($tags)) {
-            throw new \InvalidArgumentException('non-nullable tags cannot be null');
-        }
-        $this->container['tags'] = $tags;
-
-        return $this;
-    }
-
-    /**
      * Gets operator
      *
-     * @return string
+     * @return string|null
      */
     public function getOperator()
     {
@@ -564,7 +345,7 @@ class LocationCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets operator
      *
-     * @param string $operator The location membership operator applied to the attribute.
+     * @param string|null $operator The location membership operator applied to the attribute.
      *
      * @return self
      */
@@ -589,280 +370,9 @@ class LocationCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonS
     }
 
     /**
-     * Gets attribute
-     *
-     * @return mixed|null
-     */
-    public function getAttribute()
-    {
-        return $this->container['attribute'];
-    }
-
-    /**
-     * Sets attribute
-     *
-     * @param mixed|null $attribute The attribute path identifier (e.g. \"$Session.Total\"), or a `MaskedTime` object for a day-of-week check.
-     *
-     * @return self
-     */
-    public function setAttribute($attribute)
-    {
-        if (is_null($attribute)) {
-            array_push($this->openAPINullablesSetToNull, 'attribute');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('attribute', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['attribute'] = $attribute;
-
-        return $this;
-    }
-
-    /**
-     * Gets value
-     *
-     * @return mixed|null
-     */
-    public function getValue()
-    {
-        return $this->container['value'];
-    }
-
-    /**
-     * Sets value
-     *
-     * @param mixed|null $value The comparison value for scalar operators. To compare only some parts of a time, use a `MaskedTime` object with `equals` or `not(equals)`, or a list of them with `oneOf` or `not(oneOf)`. With `equals` or `not(equals)`, an RFC3339 timestamp matches on the date only.
-     *
-     * @return self
-     */
-    public function setValue($value)
-    {
-        if (is_null($value)) {
-            array_push($this->openAPINullablesSetToNull, 'value');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('value', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['value'] = $value;
-
-        return $this;
-    }
-
-    /**
-     * Gets min
-     *
-     * @return mixed|null
-     */
-    public function getMin()
-    {
-        return $this->container['min'];
-    }
-
-    /**
-     * Sets min
-     *
-     * @param mixed|null $min The minimum value allowed for the `between` operator.
-     *
-     * @return self
-     */
-    public function setMin($min)
-    {
-        if (is_null($min)) {
-            array_push($this->openAPINullablesSetToNull, 'min');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('min', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['min'] = $min;
-
-        return $this;
-    }
-
-    /**
-     * Gets max
-     *
-     * @return mixed|null
-     */
-    public function getMax()
-    {
-        return $this->container['max'];
-    }
-
-    /**
-     * Sets max
-     *
-     * @param mixed|null $max The maximum value allowed for the `between` operator.
-     *
-     * @return self
-     */
-    public function setMax($max)
-    {
-        if (is_null($max)) {
-            array_push($this->openAPINullablesSetToNull, 'max');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('max', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['max'] = $max;
-
-        return $this;
-    }
-
-    /**
-     * Gets start
-     *
-     * @return \TalonOne\Client\Model\CheckAttributeBlockBase1Start|null
-     */
-    public function getStart()
-    {
-        return $this->container['start'];
-    }
-
-    /**
-     * Sets start
-     *
-     * @param \TalonOne\Client\Model\CheckAttributeBlockBase1Start|null $start start
-     *
-     * @return self
-     */
-    public function setStart($start)
-    {
-        if (is_null($start)) {
-            throw new \InvalidArgumentException('non-nullable start cannot be null');
-        }
-        $this->container['start'] = $start;
-
-        return $this;
-    }
-
-    /**
-     * Gets end
-     *
-     * @return \TalonOne\Client\Model\CheckAttributeBlockBase1End|null
-     */
-    public function getEnd()
-    {
-        return $this->container['end'];
-    }
-
-    /**
-     * Sets end
-     *
-     * @param \TalonOne\Client\Model\CheckAttributeBlockBase1End|null $end end
-     *
-     * @return self
-     */
-    public function setEnd($end)
-    {
-        if (is_null($end)) {
-            throw new \InvalidArgumentException('non-nullable end cannot be null');
-        }
-        $this->container['end'] = $end;
-
-        return $this;
-    }
-
-    /**
-     * Gets startInclusive
-     *
-     * @return bool|null
-     */
-    public function getStartInclusive()
-    {
-        return $this->container['startInclusive'];
-    }
-
-    /**
-     * Sets startInclusive
-     *
-     * @param bool|null $startInclusive Whether the range for `within` and `not(within)` includes `start`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.
-     *
-     * @return self
-     */
-    public function setStartInclusive($startInclusive)
-    {
-        if (is_null($startInclusive)) {
-            throw new \InvalidArgumentException('non-nullable startInclusive cannot be null');
-        }
-        $this->container['startInclusive'] = $startInclusive;
-
-        return $this;
-    }
-
-    /**
-     * Gets endInclusive
-     *
-     * @return bool|null
-     */
-    public function getEndInclusive()
-    {
-        return $this->container['endInclusive'];
-    }
-
-    /**
-     * Sets endInclusive
-     *
-     * @param bool|null $endInclusive Whether the range for `within` and `not(within)` includes `end`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.
-     *
-     * @return self
-     */
-    public function setEndInclusive($endInclusive)
-    {
-        if (is_null($endInclusive)) {
-            throw new \InvalidArgumentException('non-nullable endInclusive cannot be null');
-        }
-        $this->container['endInclusive'] = $endInclusive;
-
-        return $this;
-    }
-
-    /**
-     * Gets timezoneInsensitive
-     *
-     * @return bool|null
-     */
-    public function getTimezoneInsensitive()
-    {
-        return $this->container['timezoneInsensitive'];
-    }
-
-    /**
-     * Sets timezoneInsensitive
-     *
-     * @param bool|null $timezoneInsensitive Whether to compare times without converting them to the time zone of the Application. Applies to `equals` and `not(equals)` with a `MaskedTime` object (default `false`) or an RFC3339 timestamp (default `true`). `oneOf` and `not(oneOf)` with a list of `MaskedTime` objects ignore this property and do not convert time zones. Must be `false` or omitted for `within` and `not(within)`.
-     *
-     * @return self
-     */
-    public function setTimezoneInsensitive($timezoneInsensitive)
-    {
-        if (is_null($timezoneInsensitive)) {
-            throw new \InvalidArgumentException('non-nullable timezoneInsensitive cannot be null');
-        }
-        $this->container['timezoneInsensitive'] = $timezoneInsensitive;
-
-        return $this;
-    }
-
-    /**
      * Gets values
      *
-     * @return \TalonOne\Client\Model\LocationCheckAttributeBlock1Values
+     * @return \TalonOne\Client\Model\LocationCheckAttributeBlockValues
      */
     public function getValues()
     {
@@ -872,7 +382,7 @@ class LocationCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets values
      *
-     * @param \TalonOne\Client\Model\LocationCheckAttributeBlock1Values $values values
+     * @param \TalonOne\Client\Model\LocationCheckAttributeBlockValues $values values
      *
      * @return self
      */
@@ -882,67 +392,6 @@ class LocationCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonS
             throw new \InvalidArgumentException('non-nullable values cannot be null');
         }
         $this->container['values'] = $values;
-
-        return $this;
-    }
-
-    /**
-     * Gets count
-     *
-     * @return mixed|null
-     */
-    public function getCount()
-    {
-        return $this->container['count'];
-    }
-
-    /**
-     * Sets count
-     *
-     * @param mixed|null $count The count threshold for `containsAtLeast` and `containsExactly` operators.
-     *
-     * @return self
-     */
-    public function setCount($count)
-    {
-        if (is_null($count)) {
-            array_push($this->openAPINullablesSetToNull, 'count');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('count', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['count'] = $count;
-
-        return $this;
-    }
-
-    /**
-     * Gets onFailure
-     *
-     * @return \TalonOne\Client\Model\Block[]|null
-     */
-    public function getOnFailure()
-    {
-        return $this->container['onFailure'];
-    }
-
-    /**
-     * Sets onFailure
-     *
-     * @param \TalonOne\Client\Model\Block[]|null $onFailure Promotion blocks evaluated when this block fails or returns false.
-     *
-     * @return self
-     */
-    public function setOnFailure($onFailure)
-    {
-        if (is_null($onFailure)) {
-            throw new \InvalidArgumentException('non-nullable onFailure cannot be null');
-        }
-        $this->container['onFailure'] = $onFailure;
 
         return $this;
     }

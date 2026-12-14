@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * LocationCheckAttributeBlockTest Class Doc Comment
  *
  * @category    Class
- * @description LocationCheckAttributeBlock
+ * @description A block variant of &#x60;CheckAttributeBlock&#x60; for operators that check whether a geographical location is inside a set of geometric areas.
  * @package     TalonOne\Client
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -80,33 +80,6 @@ class LocationCheckAttributeBlockTest extends TestCase
     }
 
     /**
-     * Test attribute "id"
-     */
-    public function testPropertyId()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "type"
-     */
-    public function testPropertyType()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "tags"
-     */
-    public function testPropertyTags()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "operator"
      */
     public function testPropertyOperator()
@@ -116,108 +89,9 @@ class LocationCheckAttributeBlockTest extends TestCase
     }
 
     /**
-     * Test attribute "attribute"
-     */
-    public function testPropertyAttribute()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "value"
-     */
-    public function testPropertyValue()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "min"
-     */
-    public function testPropertyMin()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "max"
-     */
-    public function testPropertyMax()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "start"
-     */
-    public function testPropertyStart()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "end"
-     */
-    public function testPropertyEnd()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "startInclusive"
-     */
-    public function testPropertyStartInclusive()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "endInclusive"
-     */
-    public function testPropertyEndInclusive()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "timezoneInsensitive"
-     */
-    public function testPropertyTimezoneInsensitive()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "values"
      */
     public function testPropertyValues()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "count"
-     */
-    public function testPropertyCount()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "onFailure"
-     */
-    public function testPropertyOnFailure()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

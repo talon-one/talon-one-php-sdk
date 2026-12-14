@@ -35,6 +35,7 @@ use \TalonOne\Client\ObjectSerializer;
  * WithinCheckAttributeBlock Class Doc Comment
  *
  * @category Class
+ * @description Variant of &#x60;CheckAttributeBlock&#x60; for the &#x60;within&#x60; and &#x60;not(within)&#x60; operators, which require both a start and end value.
  * @package  TalonOne\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -65,22 +66,12 @@ class WithinCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $openAPITypes = [
-        'id' => 'string',
-        'type' => 'string',
-        'tags' => 'string[]',
         'operator' => 'string',
-        'attribute' => 'mixed',
-        'value' => 'mixed',
-        'min' => 'mixed',
-        'max' => 'mixed',
-        'start' => '\TalonOne\Client\Model\WithinCheckAttributeBlock1Start',
-        'end' => '\TalonOne\Client\Model\WithinCheckAttributeBlock1End',
+        'start' => '\TalonOne\Client\Model\WithinCheckAttributeBlockStart',
+        'end' => '\TalonOne\Client\Model\WithinCheckAttributeBlockEnd',
         'startInclusive' => 'bool',
         'endInclusive' => 'bool',
-        'timezoneInsensitive' => 'bool',
-        'values' => 'mixed',
-        'count' => 'mixed',
-        'onFailure' => '\TalonOne\Client\Model\Block[]'
+        'timezoneInsensitive' => 'bool'
     ];
 
     /**
@@ -91,22 +82,12 @@ class WithinCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSer
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'id' => null,
-        'type' => null,
-        'tags' => null,
         'operator' => null,
-        'attribute' => null,
-        'value' => null,
-        'min' => null,
-        'max' => null,
         'start' => null,
         'end' => null,
         'startInclusive' => null,
         'endInclusive' => null,
-        'timezoneInsensitive' => null,
-        'values' => null,
-        'count' => null,
-        'onFailure' => null
+        'timezoneInsensitive' => null
     ];
 
     /**
@@ -115,22 +96,12 @@ class WithinCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSer
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'id' => false,
-        'type' => false,
-        'tags' => false,
         'operator' => false,
-        'attribute' => true,
-        'value' => true,
-        'min' => true,
-        'max' => true,
         'start' => false,
         'end' => false,
         'startInclusive' => false,
         'endInclusive' => false,
-        'timezoneInsensitive' => false,
-        'values' => true,
-        'count' => true,
-        'onFailure' => false
+        'timezoneInsensitive' => false
     ];
 
     /**
@@ -219,22 +190,12 @@ class WithinCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $attributeMap = [
-        'id' => 'id',
-        'type' => 'type',
-        'tags' => 'tags',
         'operator' => 'operator',
-        'attribute' => 'attribute',
-        'value' => 'value',
-        'min' => 'min',
-        'max' => 'max',
         'start' => 'start',
         'end' => 'end',
         'startInclusive' => 'startInclusive',
         'endInclusive' => 'endInclusive',
-        'timezoneInsensitive' => 'timezoneInsensitive',
-        'values' => 'values',
-        'count' => 'count',
-        'onFailure' => 'onFailure'
+        'timezoneInsensitive' => 'timezoneInsensitive'
     ];
 
     /**
@@ -243,22 +204,12 @@ class WithinCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $setters = [
-        'id' => 'setId',
-        'type' => 'setType',
-        'tags' => 'setTags',
         'operator' => 'setOperator',
-        'attribute' => 'setAttribute',
-        'value' => 'setValue',
-        'min' => 'setMin',
-        'max' => 'setMax',
         'start' => 'setStart',
         'end' => 'setEnd',
         'startInclusive' => 'setStartInclusive',
         'endInclusive' => 'setEndInclusive',
-        'timezoneInsensitive' => 'setTimezoneInsensitive',
-        'values' => 'setValues',
-        'count' => 'setCount',
-        'onFailure' => 'setOnFailure'
+        'timezoneInsensitive' => 'setTimezoneInsensitive'
     ];
 
     /**
@@ -267,22 +218,12 @@ class WithinCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSer
      * @var string[]
      */
     protected static $getters = [
-        'id' => 'getId',
-        'type' => 'getType',
-        'tags' => 'getTags',
         'operator' => 'getOperator',
-        'attribute' => 'getAttribute',
-        'value' => 'getValue',
-        'min' => 'getMin',
-        'max' => 'getMax',
         'start' => 'getStart',
         'end' => 'getEnd',
         'startInclusive' => 'getStartInclusive',
         'endInclusive' => 'getEndInclusive',
-        'timezoneInsensitive' => 'getTimezoneInsensitive',
-        'values' => 'getValues',
-        'count' => 'getCount',
-        'onFailure' => 'getOnFailure'
+        'timezoneInsensitive' => 'getTimezoneInsensitive'
     ];
 
     /**
@@ -326,21 +267,8 @@ class WithinCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSer
         return self::$openAPIModelName;
     }
 
-    public const TYPE_CHECK_ATTRIBUTE = 'checkAttribute';
     public const OPERATOR_WITHIN = 'within';
     public const OPERATOR_NOT_WITHIN = 'not(within)';
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getTypeAllowableValues()
-    {
-        return [
-            self::TYPE_CHECK_ATTRIBUTE,
-        ];
-    }
 
     /**
      * Gets allowable values of the enum
@@ -370,22 +298,12 @@ class WithinCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSer
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('id', $data ?? [], null);
-        $this->setIfExists('type', $data ?? [], null);
-        $this->setIfExists('tags', $data ?? [], null);
         $this->setIfExists('operator', $data ?? [], null);
-        $this->setIfExists('attribute', $data ?? [], null);
-        $this->setIfExists('value', $data ?? [], null);
-        $this->setIfExists('min', $data ?? [], null);
-        $this->setIfExists('max', $data ?? [], null);
         $this->setIfExists('start', $data ?? [], null);
         $this->setIfExists('end', $data ?? [], null);
         $this->setIfExists('startInclusive', $data ?? [], null);
         $this->setIfExists('endInclusive', $data ?? [], null);
         $this->setIfExists('timezoneInsensitive', $data ?? [], null);
-        $this->setIfExists('values', $data ?? [], null);
-        $this->setIfExists('count', $data ?? [], null);
-        $this->setIfExists('onFailure', $data ?? [], null);
     }
 
     /**
@@ -415,21 +333,6 @@ class WithinCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSer
     {
         $invalidProperties = [];
 
-        if ($this->container['type'] === null) {
-            $invalidProperties[] = "'type' can't be null";
-        }
-        $allowedValues = $this->getTypeAllowableValues();
-        if (!is_null($this->container['type']) && !in_array($this->container['type'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'type', must be one of '%s'",
-                $this->container['type'],
-                implode("', '", $allowedValues)
-            );
-        }
-
-        if ($this->container['operator'] === null) {
-            $invalidProperties[] = "'operator' can't be null";
-        }
         $allowedValues = $this->getOperatorAllowableValues();
         if (!is_null($this->container['operator']) && !in_array($this->container['operator'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -439,9 +342,6 @@ class WithinCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSer
             );
         }
 
-        if ($this->container['attribute'] === null && !$this->isNullableSetToNull('attribute')) {
-            $invalidProperties[] = "'attribute' is required";
-        }
         if ($this->container['start'] === null) {
             $invalidProperties[] = "'start' can't be null";
         }
@@ -464,100 +364,9 @@ class WithinCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSer
 
 
     /**
-     * Gets id
-     *
-     * @return string|null
-     */
-    public function getId()
-    {
-        return $this->container['id'];
-    }
-
-    /**
-     * Sets id
-     *
-     * @param string|null $id Unique identifier for this block.
-     *
-     * @return self
-     */
-    public function setId($id)
-    {
-        if (is_null($id)) {
-            throw new \InvalidArgumentException('non-nullable id cannot be null');
-        }
-        $this->container['id'] = $id;
-
-        return $this;
-    }
-
-    /**
-     * Gets type
-     *
-     * @return string
-     */
-    public function getType()
-    {
-        return $this->container['type'];
-    }
-
-    /**
-     * Sets type
-     *
-     * @param string $type A block discriminator of type `checkAttribute`.
-     *
-     * @return self
-     */
-    public function setType($type)
-    {
-        if (is_null($type)) {
-            throw new \InvalidArgumentException('non-nullable type cannot be null');
-        }
-        $allowedValues = $this->getTypeAllowableValues();
-        if (!in_array($type, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'type', must be one of '%s'",
-                    $type,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
-        $this->container['type'] = $type;
-
-        return $this;
-    }
-
-    /**
-     * Gets tags
-     *
-     * @return string[]|null
-     */
-    public function getTags()
-    {
-        return $this->container['tags'];
-    }
-
-    /**
-     * Sets tags
-     *
-     * @param string[]|null $tags Semantic labels attached to this block.
-     *
-     * @return self
-     */
-    public function setTags($tags)
-    {
-        if (is_null($tags)) {
-            throw new \InvalidArgumentException('non-nullable tags cannot be null');
-        }
-        $this->container['tags'] = $tags;
-
-        return $this;
-    }
-
-    /**
      * Gets operator
      *
-     * @return string
+     * @return string|null
      */
     public function getOperator()
     {
@@ -567,7 +376,7 @@ class WithinCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets operator
      *
-     * @param string $operator The range comparison operator. Must be `within` or `not(within)`.
+     * @param string|null $operator The range comparison operator. Must be `within` or `not(within)`.
      *
      * @return self
      */
@@ -592,145 +401,9 @@ class WithinCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSer
     }
 
     /**
-     * Gets attribute
-     *
-     * @return mixed|null
-     */
-    public function getAttribute()
-    {
-        return $this->container['attribute'];
-    }
-
-    /**
-     * Sets attribute
-     *
-     * @param mixed|null $attribute The attribute path identifier (e.g. \"$Session.Total\"), or a `MaskedTime` object for a day-of-week check.
-     *
-     * @return self
-     */
-    public function setAttribute($attribute)
-    {
-        if (is_null($attribute)) {
-            array_push($this->openAPINullablesSetToNull, 'attribute');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('attribute', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['attribute'] = $attribute;
-
-        return $this;
-    }
-
-    /**
-     * Gets value
-     *
-     * @return mixed|null
-     */
-    public function getValue()
-    {
-        return $this->container['value'];
-    }
-
-    /**
-     * Sets value
-     *
-     * @param mixed|null $value The comparison value for scalar operators. To compare only some parts of a time, use a `MaskedTime` object with `equals` or `not(equals)`, or a list of them with `oneOf` or `not(oneOf)`. With `equals` or `not(equals)`, an RFC3339 timestamp matches on the date only.
-     *
-     * @return self
-     */
-    public function setValue($value)
-    {
-        if (is_null($value)) {
-            array_push($this->openAPINullablesSetToNull, 'value');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('value', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['value'] = $value;
-
-        return $this;
-    }
-
-    /**
-     * Gets min
-     *
-     * @return mixed|null
-     */
-    public function getMin()
-    {
-        return $this->container['min'];
-    }
-
-    /**
-     * Sets min
-     *
-     * @param mixed|null $min The minimum value allowed for the `between` operator.
-     *
-     * @return self
-     */
-    public function setMin($min)
-    {
-        if (is_null($min)) {
-            array_push($this->openAPINullablesSetToNull, 'min');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('min', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['min'] = $min;
-
-        return $this;
-    }
-
-    /**
-     * Gets max
-     *
-     * @return mixed|null
-     */
-    public function getMax()
-    {
-        return $this->container['max'];
-    }
-
-    /**
-     * Sets max
-     *
-     * @param mixed|null $max The maximum value allowed for the `between` operator.
-     *
-     * @return self
-     */
-    public function setMax($max)
-    {
-        if (is_null($max)) {
-            array_push($this->openAPINullablesSetToNull, 'max');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('max', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['max'] = $max;
-
-        return $this;
-    }
-
-    /**
      * Gets start
      *
-     * @return \TalonOne\Client\Model\WithinCheckAttributeBlock1Start
+     * @return \TalonOne\Client\Model\WithinCheckAttributeBlockStart
      */
     public function getStart()
     {
@@ -740,7 +413,7 @@ class WithinCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets start
      *
-     * @param \TalonOne\Client\Model\WithinCheckAttributeBlock1Start $start start
+     * @param \TalonOne\Client\Model\WithinCheckAttributeBlockStart $start start
      *
      * @return self
      */
@@ -757,7 +430,7 @@ class WithinCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets end
      *
-     * @return \TalonOne\Client\Model\WithinCheckAttributeBlock1End
+     * @return \TalonOne\Client\Model\WithinCheckAttributeBlockEnd
      */
     public function getEnd()
     {
@@ -767,7 +440,7 @@ class WithinCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets end
      *
-     * @param \TalonOne\Client\Model\WithinCheckAttributeBlock1End $end end
+     * @param \TalonOne\Client\Model\WithinCheckAttributeBlockEnd $end end
      *
      * @return self
      */
@@ -858,101 +531,6 @@ class WithinCheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSer
             throw new \InvalidArgumentException('non-nullable timezoneInsensitive cannot be null');
         }
         $this->container['timezoneInsensitive'] = $timezoneInsensitive;
-
-        return $this;
-    }
-
-    /**
-     * Gets values
-     *
-     * @return mixed|null
-     */
-    public function getValues()
-    {
-        return $this->container['values'];
-    }
-
-    /**
-     * Sets values
-     *
-     * @param mixed|null $values The set of values to match against for list operators. For location operators (`in`, `not(in)`), an array of objects with a `geometry` (see `GeoJSONGeometry`) and an optional `name`, or a string reference to a list attribute. For `oneOf` and `not(oneOf)`, a list of `MaskedTime` objects with the same components.
-     *
-     * @return self
-     */
-    public function setValues($values)
-    {
-        if (is_null($values)) {
-            array_push($this->openAPINullablesSetToNull, 'values');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('values', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['values'] = $values;
-
-        return $this;
-    }
-
-    /**
-     * Gets count
-     *
-     * @return mixed|null
-     */
-    public function getCount()
-    {
-        return $this->container['count'];
-    }
-
-    /**
-     * Sets count
-     *
-     * @param mixed|null $count The count threshold for `containsAtLeast` and `containsExactly` operators.
-     *
-     * @return self
-     */
-    public function setCount($count)
-    {
-        if (is_null($count)) {
-            array_push($this->openAPINullablesSetToNull, 'count');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('count', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['count'] = $count;
-
-        return $this;
-    }
-
-    /**
-     * Gets onFailure
-     *
-     * @return \TalonOne\Client\Model\Block[]|null
-     */
-    public function getOnFailure()
-    {
-        return $this->container['onFailure'];
-    }
-
-    /**
-     * Sets onFailure
-     *
-     * @param \TalonOne\Client\Model\Block[]|null $onFailure Promotion blocks evaluated when this block fails or returns false.
-     *
-     * @return self
-     */
-    public function setOnFailure($onFailure)
-    {
-        if (is_null($onFailure)) {
-            throw new \InvalidArgumentException('non-nullable onFailure cannot be null');
-        }
-        $this->container['onFailure'] = $onFailure;
 
         return $this;
     }

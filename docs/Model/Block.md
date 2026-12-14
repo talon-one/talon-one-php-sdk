@@ -28,12 +28,12 @@ Name | Type | Description | Notes
 **attribute** | [**\TalonOne\Client\Model\AttributeBlockReference**](AttributeBlockReference.md) | The attribute being updated. |
 **min** | **mixed** | The minimum value allowed for the &#x60;between&#x60; operator. |
 **max** | **mixed** | The maximum value allowed for the &#x60;between&#x60; operator. |
-**start** | [**\TalonOne\Client\Model\WithinCheckAttributeBlock1Start**](WithinCheckAttributeBlock1Start.md) |  |
-**end** | [**\TalonOne\Client\Model\WithinCheckAttributeBlock1End**](WithinCheckAttributeBlock1End.md) |  |
+**start** | [**\TalonOne\Client\Model\WithinCheckAttributeBlockStart**](WithinCheckAttributeBlockStart.md) |  |
+**end** | [**\TalonOne\Client\Model\WithinCheckAttributeBlockEnd**](WithinCheckAttributeBlockEnd.md) |  |
 **startInclusive** | **bool** | Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;start&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value. | [optional]
 **endInclusive** | **bool** | Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;end&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value. | [optional]
 **timezoneInsensitive** | **bool** | Only &#x60;false&#x60; is valid for &#x60;within&#x60; and &#x60;not(within)&#x60;. Omitting it has the same effect. | [optional]
-**values** | [**\TalonOne\Client\Model\LocationCheckAttributeBlock1Values**](LocationCheckAttributeBlock1Values.md) |  |
+**values** | [**\TalonOne\Client\Model\LocationCheckAttributeBlockValues**](LocationCheckAttributeBlockValues.md) |  |
 **count** | **mixed** | The count threshold for this operator. |
 **audience** | [**\TalonOne\Client\Model\AudienceBlockReference**](AudienceBlockReference.md) | The audience to add the customer to or remove them from. |
 **program** | [**\TalonOne\Client\Model\LoyaltyProgramBlockReference**](LoyaltyProgramBlockReference.md) | The loyalty program whose balance points are deducted from. |

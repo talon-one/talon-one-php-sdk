@@ -118,12 +118,12 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
         'attribute' => '\TalonOne\Client\Model\AttributeBlockReference',
         'min' => 'mixed',
         'max' => 'mixed',
-        'start' => '\TalonOne\Client\Model\WithinCheckAttributeBlock1Start',
-        'end' => '\TalonOne\Client\Model\WithinCheckAttributeBlock1End',
+        'start' => '\TalonOne\Client\Model\WithinCheckAttributeBlockStart',
+        'end' => '\TalonOne\Client\Model\WithinCheckAttributeBlockEnd',
         'startInclusive' => 'bool',
         'endInclusive' => 'bool',
         'timezoneInsensitive' => 'bool',
-        'values' => '\TalonOne\Client\Model\LocationCheckAttributeBlock1Values',
+        'values' => '\TalonOne\Client\Model\LocationCheckAttributeBlockValues',
         'count' => 'mixed',
         'audience' => '\TalonOne\Client\Model\AudienceBlockReference',
         'program' => '\TalonOne\Client\Model\LoyaltyProgramBlockReference',
@@ -1728,7 +1728,7 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets start
      *
-     * @return \TalonOne\Client\Model\WithinCheckAttributeBlock1Start
+     * @return \TalonOne\Client\Model\WithinCheckAttributeBlockStart
      */
     public function getStart()
     {
@@ -1738,7 +1738,7 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets start
      *
-     * @param \TalonOne\Client\Model\WithinCheckAttributeBlock1Start $start start
+     * @param \TalonOne\Client\Model\WithinCheckAttributeBlockStart $start start
      *
      * @return self
      */
@@ -1755,7 +1755,7 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets end
      *
-     * @return \TalonOne\Client\Model\WithinCheckAttributeBlock1End
+     * @return \TalonOne\Client\Model\WithinCheckAttributeBlockEnd
      */
     public function getEnd()
     {
@@ -1765,7 +1765,7 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets end
      *
-     * @param \TalonOne\Client\Model\WithinCheckAttributeBlock1End $end end
+     * @param \TalonOne\Client\Model\WithinCheckAttributeBlockEnd $end end
      *
      * @return self
      */
@@ -1863,7 +1863,7 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets values
      *
-     * @return \TalonOne\Client\Model\LocationCheckAttributeBlock1Values
+     * @return \TalonOne\Client\Model\LocationCheckAttributeBlockValues
      */
     public function getValues()
     {
@@ -1873,7 +1873,7 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets values
      *
-     * @param \TalonOne\Client\Model\LocationCheckAttributeBlock1Values $values values
+     * @param \TalonOne\Client\Model\LocationCheckAttributeBlockValues $values values
      *
      * @return self
      */

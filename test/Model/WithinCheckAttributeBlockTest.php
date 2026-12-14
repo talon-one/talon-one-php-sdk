@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * WithinCheckAttributeBlockTest Class Doc Comment
  *
  * @category    Class
- * @description WithinCheckAttributeBlock
+ * @description Variant of &#x60;CheckAttributeBlock&#x60; for the &#x60;within&#x60; and &#x60;not(within)&#x60; operators, which require both a start and end value.
  * @package     TalonOne\Client
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -80,72 +80,9 @@ class WithinCheckAttributeBlockTest extends TestCase
     }
 
     /**
-     * Test attribute "id"
-     */
-    public function testPropertyId()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "type"
-     */
-    public function testPropertyType()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "tags"
-     */
-    public function testPropertyTags()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "operator"
      */
     public function testPropertyOperator()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "attribute"
-     */
-    public function testPropertyAttribute()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "value"
-     */
-    public function testPropertyValue()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "min"
-     */
-    public function testPropertyMin()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "max"
-     */
-    public function testPropertyMax()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -191,33 +128,6 @@ class WithinCheckAttributeBlockTest extends TestCase
      * Test attribute "timezoneInsensitive"
      */
     public function testPropertyTimezoneInsensitive()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "values"
-     */
-    public function testPropertyValues()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "count"
-     */
-    public function testPropertyCount()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "onFailure"
-     */
-    public function testPropertyOnFailure()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

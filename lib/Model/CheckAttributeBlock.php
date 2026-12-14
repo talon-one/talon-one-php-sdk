@@ -111,7 +111,7 @@ class CheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSerializa
         'startInclusive' => 'bool',
         'endInclusive' => 'bool',
         'timezoneInsensitive' => 'bool',
-        'values' => '\TalonOne\Client\Model\LocationCheckAttributeBlock1Values',
+        'values' => 'mixed',
         'count' => 'mixed',
         'onFailure' => '\TalonOne\Client\Model\Block[]'
     ];
@@ -161,7 +161,7 @@ class CheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSerializa
         'startInclusive' => false,
         'endInclusive' => false,
         'timezoneInsensitive' => false,
-        'values' => false,
+        'values' => true,
         'count' => true,
         'onFailure' => false
     ];
@@ -360,6 +360,37 @@ class CheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSerializa
     }
 
     public const TYPE_CHECK_ATTRIBUTE = 'checkAttribute';
+    public const OPERATOR_EQUALS = 'equals';
+    public const OPERATOR_NOT_EQUALS = 'not(equals)';
+    public const OPERATOR_LESS_THAN = 'lessThan';
+    public const OPERATOR_LESS_THAN_OR_EQUAL = 'lessThanOrEqual';
+    public const OPERATOR_GREATER_THAN = 'greaterThan';
+    public const OPERATOR_GREATER_THAN_OR_EQUAL = 'greaterThanOrEqual';
+    public const OPERATOR_BETWEEN = 'between';
+    public const OPERATOR_CONTAINS = 'contains';
+    public const OPERATOR_NOT_CONTAINS = 'not(contains)';
+    public const OPERATOR_MATCHES_REGEXP = 'matchesRegexp';
+    public const OPERATOR_STARTS_WITH = 'startsWith';
+    public const OPERATOR_ENDS_WITH = 'endsWith';
+    public const OPERATOR_ONE_OF = 'oneOf';
+    public const OPERATOR_NOT_ONE_OF = 'not(oneOf)';
+    public const OPERATOR_IN_COLLECTION = 'inCollection';
+    public const OPERATOR_NOT_IN_COLLECTION = 'not(inCollection)';
+    public const OPERATOR__EMPTY = 'empty';
+    public const OPERATOR_NOT_EMPTY = 'not(empty)';
+    public const OPERATOR_EXISTS = 'exists';
+    public const OPERATOR_NOT_EXISTS = 'not(exists)';
+    public const OPERATOR_IS_TRUE = 'isTrue';
+    public const OPERATOR_IS_FALSE = 'isFalse';
+    public const OPERATOR_CONTAINS_AT_LEAST = 'containsAtLeast';
+    public const OPERATOR_CONTAINS_EXACTLY = 'containsExactly';
+    public const OPERATOR_CONTAINS_ONE_OF = 'containsOneOf';
+    public const OPERATOR_CONTAINS_NONE_OF = 'containsNoneOf';
+    public const OPERATOR_CONTAINS_ALL_OF = 'containsAllOf';
+    public const OPERATOR_AFTER = 'after';
+    public const OPERATOR_BEFORE = 'before';
+    public const OPERATOR_WITHIN = 'within';
+    public const OPERATOR_NOT_WITHIN = 'not(within)';
     public const OPERATOR_IN = 'in';
     public const OPERATOR_NOT_IN = 'not(in)';
 
@@ -383,6 +414,37 @@ class CheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSerializa
     public function getOperatorAllowableValues()
     {
         return [
+            self::OPERATOR_EQUALS,
+            self::OPERATOR_NOT_EQUALS,
+            self::OPERATOR_LESS_THAN,
+            self::OPERATOR_LESS_THAN_OR_EQUAL,
+            self::OPERATOR_GREATER_THAN,
+            self::OPERATOR_GREATER_THAN_OR_EQUAL,
+            self::OPERATOR_BETWEEN,
+            self::OPERATOR_CONTAINS,
+            self::OPERATOR_NOT_CONTAINS,
+            self::OPERATOR_MATCHES_REGEXP,
+            self::OPERATOR_STARTS_WITH,
+            self::OPERATOR_ENDS_WITH,
+            self::OPERATOR_ONE_OF,
+            self::OPERATOR_NOT_ONE_OF,
+            self::OPERATOR_IN_COLLECTION,
+            self::OPERATOR_NOT_IN_COLLECTION,
+            self::OPERATOR__EMPTY,
+            self::OPERATOR_NOT_EMPTY,
+            self::OPERATOR_EXISTS,
+            self::OPERATOR_NOT_EXISTS,
+            self::OPERATOR_IS_TRUE,
+            self::OPERATOR_IS_FALSE,
+            self::OPERATOR_CONTAINS_AT_LEAST,
+            self::OPERATOR_CONTAINS_EXACTLY,
+            self::OPERATOR_CONTAINS_ONE_OF,
+            self::OPERATOR_CONTAINS_NONE_OF,
+            self::OPERATOR_CONTAINS_ALL_OF,
+            self::OPERATOR_AFTER,
+            self::OPERATOR_BEFORE,
+            self::OPERATOR_WITHIN,
+            self::OPERATOR_NOT_WITHIN,
             self::OPERATOR_IN,
             self::OPERATOR_NOT_IN,
         ];
@@ -477,27 +539,6 @@ class CheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSerializa
 
         if ($this->container['attribute'] === null && !$this->isNullableSetToNull('attribute')) {
             $invalidProperties[] = "'attribute' is required";
-        }
-        if ($this->container['value'] === null && !$this->isNullableSetToNull('value')) {
-            $invalidProperties[] = "'value' is required";
-        }
-        if ($this->container['min'] === null && !$this->isNullableSetToNull('min')) {
-            $invalidProperties[] = "'min' is required";
-        }
-        if ($this->container['max'] === null && !$this->isNullableSetToNull('max')) {
-            $invalidProperties[] = "'max' is required";
-        }
-        if ($this->container['start'] === null) {
-            $invalidProperties[] = "'start' can't be null";
-        }
-        if ($this->container['end'] === null) {
-            $invalidProperties[] = "'end' can't be null";
-        }
-        if ($this->container['values'] === null) {
-            $invalidProperties[] = "'values' can't be null";
-        }
-        if ($this->container['count'] === null && !$this->isNullableSetToNull('count')) {
-            $invalidProperties[] = "'count' is required";
         }
         return $invalidProperties;
     }
@@ -618,7 +659,7 @@ class CheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets operator
      *
-     * @param string $operator The location membership operator applied to the attribute.
+     * @param string $operator The comparison operator applied to the attribute.
      *
      * @return self
      */
@@ -781,7 +822,7 @@ class CheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets start
      *
-     * @return \TalonOne\Client\Model\CheckAttributeBlockBase1Start
+     * @return \TalonOne\Client\Model\CheckAttributeBlockBase1Start|null
      */
     public function getStart()
     {
@@ -791,7 +832,7 @@ class CheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets start
      *
-     * @param \TalonOne\Client\Model\CheckAttributeBlockBase1Start $start start
+     * @param \TalonOne\Client\Model\CheckAttributeBlockBase1Start|null $start start
      *
      * @return self
      */
@@ -808,7 +849,7 @@ class CheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets end
      *
-     * @return \TalonOne\Client\Model\CheckAttributeBlockBase1End
+     * @return \TalonOne\Client\Model\CheckAttributeBlockBase1End|null
      */
     public function getEnd()
     {
@@ -818,7 +859,7 @@ class CheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets end
      *
-     * @param \TalonOne\Client\Model\CheckAttributeBlockBase1End $end end
+     * @param \TalonOne\Client\Model\CheckAttributeBlockBase1End|null $end end
      *
      * @return self
      */
@@ -916,7 +957,7 @@ class CheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets values
      *
-     * @return \TalonOne\Client\Model\LocationCheckAttributeBlock1Values
+     * @return mixed|null
      */
     public function getValues()
     {
@@ -926,14 +967,21 @@ class CheckAttributeBlock implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets values
      *
-     * @param \TalonOne\Client\Model\LocationCheckAttributeBlock1Values $values values
+     * @param mixed|null $values The set of values to match against for list operators. For location operators (`in`, `not(in)`), an array of objects with a `geometry` (see `GeoJSONGeometry`) and an optional `name`, or a string reference to a list attribute. For `oneOf` and `not(oneOf)`, a list of `MaskedTime` objects with the same components.
      *
      * @return self
      */
     public function setValues($values)
     {
         if (is_null($values)) {
-            throw new \InvalidArgumentException('non-nullable values cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'values');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('values', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['values'] = $values;
 

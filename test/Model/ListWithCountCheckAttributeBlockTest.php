@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * ListWithCountCheckAttributeBlockTest Class Doc Comment
  *
  * @category    Class
- * @description ListWithCountCheckAttributeBlock
+ * @description Variant of &#x60;CheckAttributeBlock&#x60; for operators that test list membership with a minimum or exact count threshold.
  * @package     TalonOne\Client
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -80,117 +80,9 @@ class ListWithCountCheckAttributeBlockTest extends TestCase
     }
 
     /**
-     * Test attribute "id"
-     */
-    public function testPropertyId()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "type"
-     */
-    public function testPropertyType()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "tags"
-     */
-    public function testPropertyTags()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "operator"
      */
     public function testPropertyOperator()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "attribute"
-     */
-    public function testPropertyAttribute()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "value"
-     */
-    public function testPropertyValue()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "min"
-     */
-    public function testPropertyMin()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "max"
-     */
-    public function testPropertyMax()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "start"
-     */
-    public function testPropertyStart()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "end"
-     */
-    public function testPropertyEnd()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "startInclusive"
-     */
-    public function testPropertyStartInclusive()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "endInclusive"
-     */
-    public function testPropertyEndInclusive()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "timezoneInsensitive"
-     */
-    public function testPropertyTimezoneInsensitive()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -209,15 +101,6 @@ class ListWithCountCheckAttributeBlockTest extends TestCase
      * Test attribute "count"
      */
     public function testPropertyCount()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "onFailure"
-     */
-    public function testPropertyOnFailure()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

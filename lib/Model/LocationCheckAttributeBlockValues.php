@@ -1,6 +1,6 @@
 <?php
 /**
- * WithinCheckAttributeBlock1End
+ * LocationCheckAttributeBlockValues
  *
  * PHP version 8.1
  *
@@ -32,16 +32,16 @@ use \ArrayAccess;
 use \TalonOne\Client\ObjectSerializer;
 
 /**
- * WithinCheckAttributeBlock1End Class Doc Comment
+ * LocationCheckAttributeBlockValues Class Doc Comment
  *
  * @category Class
- * @description The end of the range for &#x60;within&#x60; and &#x60;not(within)&#x60;. A time (RFC3339 timestamp, attribute reference, or relative or rounded time object) or a &#x60;MaskedTime&#x60; object. The values for &#x60;start&#x60; and &#x60;end&#x60; must both be times, or both be &#x60;MaskedTime&#x60; objects with the same &#x60;components&#x60;, either &#x60;[\&quot;month\&quot;, \&quot;day\&quot;]&#x60; or &#x60;[\&quot;hour\&quot;, \&quot;minute\&quot;]&#x60;. With &#x60;[\&quot;hour\&quot;, \&quot;minute\&quot;]&#x60;, &#x60;time&#x60; must be an RFC3339 timestamp.
+ * @description The geometric areas to check the location against.
  * @package  TalonOne\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class WithinCheckAttributeBlock1End implements ModelInterface, ArrayAccess, \JsonSerializable
+class LocationCheckAttributeBlockValues implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -51,6 +51,8 @@ class WithinCheckAttributeBlock1End implements ModelInterface, ArrayAccess, \Jso
 
     /** Shape-disjoint container/primitive alternatives of a oneOf union. */
     public const WIRE_UNION_TYPES = [
+        ['array', '\TalonOne\Client\Model\LocationCheckAttributeBlockValuesOneOfInner[]'],
+        ['string', 'string'],
     ];
 
     /**
@@ -58,7 +60,7 @@ class WithinCheckAttributeBlock1End implements ModelInterface, ArrayAccess, \Jso
      *
      * @var string
      */
-    protected static $openAPIModelName = 'WithinCheckAttributeBlock_1_end';
+    protected static $openAPIModelName = 'LocationCheckAttributeBlock_values';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -66,8 +68,7 @@ class WithinCheckAttributeBlock1End implements ModelInterface, ArrayAccess, \Jso
      * @var string[]
      */
     protected static $openAPITypes = [
-        'time' => 'mixed',
-        'components' => 'string[]'
+        
     ];
 
     /**
@@ -78,8 +79,7 @@ class WithinCheckAttributeBlock1End implements ModelInterface, ArrayAccess, \Jso
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'time' => null,
-        'components' => null
+        
     ];
 
     /**
@@ -88,8 +88,7 @@ class WithinCheckAttributeBlock1End implements ModelInterface, ArrayAccess, \Jso
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'time' => true,
-        'components' => false
+        
     ];
 
     /**
@@ -178,8 +177,7 @@ class WithinCheckAttributeBlock1End implements ModelInterface, ArrayAccess, \Jso
      * @var string[]
      */
     protected static $attributeMap = [
-        'time' => 'time',
-        'components' => 'components'
+        
     ];
 
     /**
@@ -188,8 +186,7 @@ class WithinCheckAttributeBlock1End implements ModelInterface, ArrayAccess, \Jso
      * @var string[]
      */
     protected static $setters = [
-        'time' => 'setTime',
-        'components' => 'setComponents'
+        
     ];
 
     /**
@@ -198,8 +195,7 @@ class WithinCheckAttributeBlock1End implements ModelInterface, ArrayAccess, \Jso
      * @var string[]
      */
     protected static $getters = [
-        'time' => 'getTime',
-        'components' => 'getComponents'
+        
     ];
 
     /**
@@ -259,8 +255,6 @@ class WithinCheckAttributeBlock1End implements ModelInterface, ArrayAccess, \Jso
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('time', $data ?? [], null);
-        $this->setIfExists('components', $data ?? [], null);
     }
 
     /**
@@ -290,12 +284,6 @@ class WithinCheckAttributeBlock1End implements ModelInterface, ArrayAccess, \Jso
     {
         $invalidProperties = [];
 
-        if ($this->container['time'] === null && !$this->isNullableSetToNull('time')) {
-            $invalidProperties[] = "'time' is required";
-        }
-        if ($this->container['components'] === null) {
-            $invalidProperties[] = "'components' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -310,67 +298,6 @@ class WithinCheckAttributeBlock1End implements ModelInterface, ArrayAccess, \Jso
         return count($this->listInvalidProperties()) === 0;
     }
 
-
-    /**
-     * Gets time
-     *
-     * @return mixed|null
-     */
-    public function getTime()
-    {
-        return $this->container['time'];
-    }
-
-    /**
-     * Sets time
-     *
-     * @param mixed|null $time The time to compare.
-     *
-     * @return self
-     */
-    public function setTime($time)
-    {
-        if (is_null($time)) {
-            array_push($this->openAPINullablesSetToNull, 'time');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('time', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['time'] = $time;
-
-        return $this;
-    }
-
-    /**
-     * Gets components
-     *
-     * @return string[]
-     */
-    public function getComponents()
-    {
-        return $this->container['components'];
-    }
-
-    /**
-     * Sets components
-     *
-     * @param string[] $components The parts of `time` to compare: `year`, `month`, `day`, `hour` or `minute`. `equals` and `not(equals)` also accept `second` unless `timezoneInsensitive` is `true`. A day-of-week `attribute` uses `dayOfWeek`.
-     *
-     * @return self
-     */
-    public function setComponents($components)
-    {
-        if (is_null($components)) {
-            throw new \InvalidArgumentException('non-nullable components cannot be null');
-        }
-        $this->container['components'] = $components;
-
-        return $this;
-    }
     /**
      * Returns true if offset exists. False otherwise.
      *

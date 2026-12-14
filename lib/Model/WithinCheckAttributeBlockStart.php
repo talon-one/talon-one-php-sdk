@@ -1,6 +1,6 @@
 <?php
 /**
- * WithinCheckAttributeBlock1Start
+ * WithinCheckAttributeBlockStart
  *
  * PHP version 8.1
  *
@@ -32,7 +32,7 @@ use \ArrayAccess;
 use \TalonOne\Client\ObjectSerializer;
 
 /**
- * WithinCheckAttributeBlock1Start Class Doc Comment
+ * WithinCheckAttributeBlockStart Class Doc Comment
  *
  * @category Class
  * @description The start of the range for &#x60;within&#x60; and &#x60;not(within)&#x60;. A time (RFC3339 timestamp, attribute reference, or relative or rounded time object) or a &#x60;MaskedTime&#x60; object. The values for &#x60;start&#x60; and &#x60;end&#x60; must both be times, or both be &#x60;MaskedTime&#x60; objects with the same &#x60;components&#x60;, either &#x60;[\&quot;month\&quot;, \&quot;day\&quot;]&#x60; or &#x60;[\&quot;hour\&quot;, \&quot;minute\&quot;]&#x60;. With &#x60;[\&quot;hour\&quot;, \&quot;minute\&quot;]&#x60;, &#x60;time&#x60; must be an RFC3339 timestamp.
@@ -41,7 +41,7 @@ use \TalonOne\Client\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class WithinCheckAttributeBlock1Start implements ModelInterface, ArrayAccess, \JsonSerializable
+class WithinCheckAttributeBlockStart implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -58,7 +58,7 @@ class WithinCheckAttributeBlock1Start implements ModelInterface, ArrayAccess, \J
      *
      * @var string
      */
-    protected static $openAPIModelName = 'WithinCheckAttributeBlock_1_start';
+    protected static $openAPIModelName = 'WithinCheckAttributeBlock_start';
 
     /**
      * Array of property to type mappings. Used for (de)serialization

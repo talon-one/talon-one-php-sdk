@@ -1,6 +1,6 @@
 <?php
 /**
- * LocationCheckAttributeBlock1ValuesOneOfInner
+ * LocationCheckAttributeBlockValuesOneOfInner
  *
  * PHP version 8.1
  *
@@ -32,7 +32,7 @@ use \ArrayAccess;
 use \TalonOne\Client\ObjectSerializer;
 
 /**
- * LocationCheckAttributeBlock1ValuesOneOfInner Class Doc Comment
+ * LocationCheckAttributeBlockValuesOneOfInner Class Doc Comment
  *
  * @category Class
  * @package  TalonOne\Client
@@ -40,7 +40,7 @@ use \TalonOne\Client\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class LocationCheckAttributeBlock1ValuesOneOfInner implements ModelInterface, ArrayAccess, \JsonSerializable
+class LocationCheckAttributeBlockValuesOneOfInner implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -57,7 +57,7 @@ class LocationCheckAttributeBlock1ValuesOneOfInner implements ModelInterface, Ar
      *
      * @var string
      */
-    protected static $openAPIModelName = 'LocationCheckAttributeBlock_1_values_oneOf_inner';
+    protected static $openAPIModelName = 'LocationCheckAttributeBlock_values_oneOf_inner';
 
     /**
      * Array of property to type mappings. Used for (de)serialization

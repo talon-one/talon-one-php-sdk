@@ -1,6 +1,6 @@
 <?php
 /**
- * WithinCheckAttributeBlock1StartTest
+ * WithinCheckAttributeBlockStartTest
  *
  * PHP version 8.1
  *
@@ -31,7 +31,7 @@ namespace TalonOne\Client\Test\Model;
 use PHPUnit\Framework\TestCase;
 
 /**
- * WithinCheckAttributeBlock1StartTest Class Doc Comment
+ * WithinCheckAttributeBlockStartTest Class Doc Comment
  *
  * @category    Class
  * @description The start of the range for &#x60;within&#x60; and &#x60;not(within)&#x60;. A time (RFC3339 timestamp, attribute reference, or relative or rounded time object) or a &#x60;MaskedTime&#x60; object. The values for &#x60;start&#x60; and &#x60;end&#x60; must both be times, or both be &#x60;MaskedTime&#x60; objects with the same &#x60;components&#x60;, either &#x60;[\&quot;month\&quot;, \&quot;day\&quot;]&#x60; or &#x60;[\&quot;hour\&quot;, \&quot;minute\&quot;]&#x60;. With &#x60;[\&quot;hour\&quot;, \&quot;minute\&quot;]&#x60;, &#x60;time&#x60; must be an RFC3339 timestamp.
@@ -39,7 +39,7 @@ use PHPUnit\Framework\TestCase;
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
  */
-class WithinCheckAttributeBlock1StartTest extends TestCase
+class WithinCheckAttributeBlockStartTest extends TestCase
 {
 
     /**
@@ -71,9 +71,9 @@ class WithinCheckAttributeBlock1StartTest extends TestCase
     }
 
     /**
-     * Test "WithinCheckAttributeBlock1Start"
+     * Test "WithinCheckAttributeBlockStart"
      */
-    public function testWithinCheckAttributeBlock1Start()
+    public function testWithinCheckAttributeBlockStart()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

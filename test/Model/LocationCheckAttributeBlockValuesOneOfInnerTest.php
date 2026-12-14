@@ -1,6 +1,6 @@
 <?php
 /**
- * LocationCheckAttributeBlock1ValuesTest
+ * LocationCheckAttributeBlockValuesOneOfInnerTest
  *
  * PHP version 8.1
  *
@@ -31,15 +31,15 @@ namespace TalonOne\Client\Test\Model;
 use PHPUnit\Framework\TestCase;
 
 /**
- * LocationCheckAttributeBlock1ValuesTest Class Doc Comment
+ * LocationCheckAttributeBlockValuesOneOfInnerTest Class Doc Comment
  *
  * @category    Class
- * @description The geometric areas to check the location against.
+ * @description LocationCheckAttributeBlockValuesOneOfInner
  * @package     TalonOne\Client
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
  */
-class LocationCheckAttributeBlock1ValuesTest extends TestCase
+class LocationCheckAttributeBlockValuesOneOfInnerTest extends TestCase
 {
 
     /**
@@ -71,9 +71,27 @@ class LocationCheckAttributeBlock1ValuesTest extends TestCase
     }
 
     /**
-     * Test "LocationCheckAttributeBlock1Values"
+     * Test "LocationCheckAttributeBlockValuesOneOfInner"
      */
-    public function testLocationCheckAttributeBlock1Values()
+    public function testLocationCheckAttributeBlockValuesOneOfInner()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "name"
+     */
+    public function testPropertyName()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "geometry"
+     */
+    public function testPropertyGeometry()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
