@@ -390,19 +390,6 @@ class Effect implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
-    public const EFFECT_TYPE_WILL_AWARD_GIVEAWAY = 'willAwardGiveaway';
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getEffectTypeAllowableValues()
-    {
-        return [
-            self::EFFECT_TYPE_WILL_AWARD_GIVEAWAY,
-        ];
-    }
 
     /**
      * Associative array for storing property values
@@ -485,15 +472,6 @@ class Effect implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['effectType'] === null) {
             $invalidProperties[] = "'effectType' can't be null";
         }
-        $allowedValues = $this->getEffectTypeAllowableValues();
-        if (!is_null($this->container['effectType']) && !in_array($this->container['effectType'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'effectType', must be one of '%s'",
-                $this->container['effectType'],
-                implode("', '", $allowedValues)
-            );
-        }
-
         if ($this->container['props'] === null) {
             $invalidProperties[] = "'props' can't be null";
         }
@@ -660,7 +638,7 @@ class Effect implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets effectType
      *
-     * @param string $effectType An effect discriminator of type `willAwardGiveaway`.
+     * @param string $effectType See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects).
      *
      * @return self
      */
@@ -668,16 +646,6 @@ class Effect implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         if (is_null($effectType)) {
             throw new \InvalidArgumentException('non-nullable effectType cannot be null');
-        }
-        $allowedValues = $this->getEffectTypeAllowableValues();
-        if (!in_array($effectType, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'effectType', must be one of '%s'",
-                    $effectType,
-                    implode("', '", $allowedValues)
-                )
-            );
         }
         $this->container['effectType'] = $effectType;
 
