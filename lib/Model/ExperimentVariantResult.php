@@ -68,7 +68,9 @@ class ExperimentVariantResult implements ModelInterface, ArrayAccess, \JsonSeria
         'variantId' => 'int',
         'variantName' => 'string',
         'variantWeight' => 'int',
+        'order' => 'int',
         'isWinner' => 'bool',
+        'confidence' => '\TalonOne\Client\Model\ExperimentVariantResultConfidence',
         'totalRevenue' => 'float',
         'sessionsCount' => 'float',
         'avgItemsPerSession' => 'float',
@@ -89,7 +91,9 @@ class ExperimentVariantResult implements ModelInterface, ArrayAccess, \JsonSeria
         'variantId' => 'int64',
         'variantName' => null,
         'variantWeight' => 'int64',
+        'order' => 'int64',
         'isWinner' => null,
+        'confidence' => null,
         'totalRevenue' => null,
         'sessionsCount' => null,
         'avgItemsPerSession' => null,
@@ -108,7 +112,9 @@ class ExperimentVariantResult implements ModelInterface, ArrayAccess, \JsonSeria
         'variantId' => false,
         'variantName' => false,
         'variantWeight' => false,
+        'order' => false,
         'isWinner' => false,
+        'confidence' => false,
         'totalRevenue' => false,
         'sessionsCount' => false,
         'avgItemsPerSession' => false,
@@ -207,7 +213,9 @@ class ExperimentVariantResult implements ModelInterface, ArrayAccess, \JsonSeria
         'variantId' => 'variantId',
         'variantName' => 'variantName',
         'variantWeight' => 'variantWeight',
+        'order' => 'order',
         'isWinner' => 'isWinner',
+        'confidence' => 'confidence',
         'totalRevenue' => 'totalRevenue',
         'sessionsCount' => 'sessionsCount',
         'avgItemsPerSession' => 'avgItemsPerSession',
@@ -226,7 +234,9 @@ class ExperimentVariantResult implements ModelInterface, ArrayAccess, \JsonSeria
         'variantId' => 'setVariantId',
         'variantName' => 'setVariantName',
         'variantWeight' => 'setVariantWeight',
+        'order' => 'setOrder',
         'isWinner' => 'setIsWinner',
+        'confidence' => 'setConfidence',
         'totalRevenue' => 'setTotalRevenue',
         'sessionsCount' => 'setSessionsCount',
         'avgItemsPerSession' => 'setAvgItemsPerSession',
@@ -245,7 +255,9 @@ class ExperimentVariantResult implements ModelInterface, ArrayAccess, \JsonSeria
         'variantId' => 'getVariantId',
         'variantName' => 'getVariantName',
         'variantWeight' => 'getVariantWeight',
+        'order' => 'getOrder',
         'isWinner' => 'getIsWinner',
+        'confidence' => 'getConfidence',
         'totalRevenue' => 'getTotalRevenue',
         'sessionsCount' => 'getSessionsCount',
         'avgItemsPerSession' => 'getAvgItemsPerSession',
@@ -315,7 +327,9 @@ class ExperimentVariantResult implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('variantId', $data ?? [], null);
         $this->setIfExists('variantName', $data ?? [], null);
         $this->setIfExists('variantWeight', $data ?? [], null);
+        $this->setIfExists('order', $data ?? [], null);
         $this->setIfExists('isWinner', $data ?? [], null);
+        $this->setIfExists('confidence', $data ?? [], null);
         $this->setIfExists('totalRevenue', $data ?? [], null);
         $this->setIfExists('sessionsCount', $data ?? [], null);
         $this->setIfExists('avgItemsPerSession', $data ?? [], null);
@@ -351,6 +365,10 @@ class ExperimentVariantResult implements ModelInterface, ArrayAccess, \JsonSeria
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        if (!is_null($this->container['order']) && ($this->container['order'] < 0)) {
+            $invalidProperties[] = "invalid value for 'order', must be bigger than or equal to 0.";
+        }
 
         return $invalidProperties;
     }
@@ -449,6 +467,37 @@ class ExperimentVariantResult implements ModelInterface, ArrayAccess, \JsonSeria
     }
 
     /**
+     * Gets order
+     *
+     * @return int|null
+     */
+    public function getOrder()
+    {
+        return $this->container['order'];
+    }
+
+    /**
+     * Sets order
+     *
+     * @param int|null $order The position of this variant in the experiment. The variant with `order: 0` is the baseline (primary) variant.
+     *
+     * @return self
+     */
+    public function setOrder($order)
+    {
+        if (is_null($order)) {
+            throw new \InvalidArgumentException('non-nullable order cannot be null');
+        }
+        if (($order < 0)) {
+            throw new \InvalidArgumentException('invalid value for $order when calling ExperimentVariantResult., must be bigger than or equal to 0.');
+        }
+
+        $this->container['order'] = $order;
+
+        return $this;
+    }
+
+    /**
      * Gets isWinner
      *
      * @return bool|null
@@ -471,6 +520,33 @@ class ExperimentVariantResult implements ModelInterface, ArrayAccess, \JsonSeria
             throw new \InvalidArgumentException('non-nullable isWinner cannot be null');
         }
         $this->container['isWinner'] = $isWinner;
+
+        return $this;
+    }
+
+    /**
+     * Gets confidence
+     *
+     * @return \TalonOne\Client\Model\ExperimentVariantResultConfidence|null
+     */
+    public function getConfidence()
+    {
+        return $this->container['confidence'];
+    }
+
+    /**
+     * Sets confidence
+     *
+     * @param \TalonOne\Client\Model\ExperimentVariantResultConfidence|null $confidence The statistical confidence of this variant's performance relative to the baseline variant (`order: 0`). Absent for the baseline variant itself.
+     *
+     * @return self
+     */
+    public function setConfidence($confidence)
+    {
+        if (is_null($confidence)) {
+            throw new \InvalidArgumentException('non-nullable confidence cannot be null');
+        }
+        $this->container['confidence'] = $confidence;
 
         return $this;
     }
@@ -569,7 +645,7 @@ class ExperimentVariantResult implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets avgSessionValue
      *
-     * @param float|null $avgSessionValue The average customer session value, calculated by dividing the revenue value by the number of sessions.
+     * @param float|null $avgSessionValue The gross average order value (AOV), calculated by dividing the revenue value by the number of sessions.
      *
      * @return self
      */
@@ -596,7 +672,7 @@ class ExperimentVariantResult implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets avgDiscountedSessionValue
      *
-     * @param float|null $avgDiscountedSessionValue The average customer session value, calculated by dividing the revenue value by the number of sessions.
+     * @param float|null $avgDiscountedSessionValue The net average order value (AOV), calculated by dividing the discounted revenue value by the number of sessions.
      *
      * @return self
      */

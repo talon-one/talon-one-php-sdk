@@ -231,4 +231,22 @@ class LoyaltyPointsAddedDeductedNotificationTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "referenceTransactions"
+     */
+    public function testPropertyReferenceTransactions()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "negativeAmount"
+     */
+    public function testPropertyNegativeAmount()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

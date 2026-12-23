@@ -395,7 +395,7 @@ class LimitConfig implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets action
      *
-     * @param string $action The limitable action to which this limit applies. For example: - `setDiscount` - `setDiscountEffect` - `redeemCoupon` - `createCoupon`
+     * @param string $action The limitable action to which this [budget limit](https://docs.talon.one/docs/product/campaigns/settings/manage-campaign-budgets) applies. For example: - `setDiscount` - `setDiscountEffect` - `createCoupon` - `redeemCoupon` - `createReferral` - `redeemReferral` - `createLoyaltyPoints` - `createLoyaltyPointsEffect` - `redeemLoyaltyPoints` - `redeemLoyaltyPointsEffect` - `awardGiveaway` - `customEffect` - `callApi` - `addFreeItemEffect`
      *
      * @return self
      */

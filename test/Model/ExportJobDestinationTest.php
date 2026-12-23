@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * ExportJobDestinationTest Class Doc Comment
  *
  * @category    Class
- * @description ExportJobDestination
+ * @description Identifies where an export job writes its output. The &#x60;type&#x60; field selects the destination.
  * @package     TalonOne\Client
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

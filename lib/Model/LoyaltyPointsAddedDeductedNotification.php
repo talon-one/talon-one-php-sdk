@@ -81,7 +81,9 @@ class LoyaltyPointsAddedDeductedNotification implements ModelInterface, ArrayAcc
         'transactionUUID' => 'string',
         'created' => '\DateTime',
         'awaitsActivation' => 'bool',
-        'validityDuration' => 'string'
+        'validityDuration' => 'string',
+        'referenceTransactions' => '\TalonOne\Client\Model\LoyaltyTransactionReference[]',
+        'negativeAmount' => 'float'
     ];
 
     /**
@@ -108,7 +110,9 @@ class LoyaltyPointsAddedDeductedNotification implements ModelInterface, ArrayAcc
         'transactionUUID' => 'uuid',
         'created' => 'date-time',
         'awaitsActivation' => null,
-        'validityDuration' => null
+        'validityDuration' => null,
+        'referenceTransactions' => null,
+        'negativeAmount' => null
     ];
 
     /**
@@ -133,7 +137,9 @@ class LoyaltyPointsAddedDeductedNotification implements ModelInterface, ArrayAcc
         'transactionUUID' => false,
         'created' => false,
         'awaitsActivation' => false,
-        'validityDuration' => false
+        'validityDuration' => false,
+        'referenceTransactions' => false,
+        'negativeAmount' => false
     ];
 
     /**
@@ -238,7 +244,9 @@ class LoyaltyPointsAddedDeductedNotification implements ModelInterface, ArrayAcc
         'transactionUUID' => 'TransactionUUID',
         'created' => 'Created',
         'awaitsActivation' => 'AwaitsActivation',
-        'validityDuration' => 'ValidityDuration'
+        'validityDuration' => 'ValidityDuration',
+        'referenceTransactions' => 'ReferenceTransactions',
+        'negativeAmount' => 'NegativeAmount'
     ];
 
     /**
@@ -263,7 +271,9 @@ class LoyaltyPointsAddedDeductedNotification implements ModelInterface, ArrayAcc
         'transactionUUID' => 'setTransactionUUID',
         'created' => 'setCreated',
         'awaitsActivation' => 'setAwaitsActivation',
-        'validityDuration' => 'setValidityDuration'
+        'validityDuration' => 'setValidityDuration',
+        'referenceTransactions' => 'setReferenceTransactions',
+        'negativeAmount' => 'setNegativeAmount'
     ];
 
     /**
@@ -288,7 +298,9 @@ class LoyaltyPointsAddedDeductedNotification implements ModelInterface, ArrayAcc
         'transactionUUID' => 'getTransactionUUID',
         'created' => 'getCreated',
         'awaitsActivation' => 'getAwaitsActivation',
-        'validityDuration' => 'getValidityDuration'
+        'validityDuration' => 'getValidityDuration',
+        'referenceTransactions' => 'getReferenceTransactions',
+        'negativeAmount' => 'getNegativeAmount'
     ];
 
     /**
@@ -412,6 +424,8 @@ class LoyaltyPointsAddedDeductedNotification implements ModelInterface, ArrayAcc
         $this->setIfExists('created', $data ?? [], null);
         $this->setIfExists('awaitsActivation', $data ?? [], null);
         $this->setIfExists('validityDuration', $data ?? [], null);
+        $this->setIfExists('referenceTransactions', $data ?? [], null);
+        $this->setIfExists('negativeAmount', $data ?? [], null);
     }
 
     /**
@@ -1012,6 +1026,60 @@ class LoyaltyPointsAddedDeductedNotification implements ModelInterface, ArrayAcc
             throw new \InvalidArgumentException('non-nullable validityDuration cannot be null');
         }
         $this->container['validityDuration'] = $validityDuration;
+
+        return $this;
+    }
+
+    /**
+     * Gets referenceTransactions
+     *
+     * @return \TalonOne\Client\Model\LoyaltyTransactionReference[]|null
+     */
+    public function getReferenceTransactions()
+    {
+        return $this->container['referenceTransactions'];
+    }
+
+    /**
+     * Sets referenceTransactions
+     *
+     * @param \TalonOne\Client\Model\LoyaltyTransactionReference[]|null $referenceTransactions The addition transactions from which points were subtracted in the points  deduction, in the order that the transactions were used. This property is  returned only for deductions.
+     *
+     * @return self
+     */
+    public function setReferenceTransactions($referenceTransactions)
+    {
+        if (is_null($referenceTransactions)) {
+            throw new \InvalidArgumentException('non-nullable referenceTransactions cannot be null');
+        }
+        $this->container['referenceTransactions'] = $referenceTransactions;
+
+        return $this;
+    }
+
+    /**
+     * Gets negativeAmount
+     *
+     * @return float|null
+     */
+    public function getNegativeAmount()
+    {
+        return $this->container['negativeAmount'];
+    }
+
+    /**
+     * Sets negativeAmount
+     *
+     * @param float|null $negativeAmount The number of deducted points that exceeded the active points balance  and were recorded as negative points. This property is returned only when  negative points are enabled and the deduction created negative points.
+     *
+     * @return self
+     */
+    public function setNegativeAmount($negativeAmount)
+    {
+        if (is_null($negativeAmount)) {
+            throw new \InvalidArgumentException('non-nullable negativeAmount cannot be null');
+        }
+        $this->container['negativeAmount'] = $negativeAmount;
 
         return $this;
     }

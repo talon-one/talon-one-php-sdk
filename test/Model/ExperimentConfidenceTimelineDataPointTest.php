@@ -96,4 +96,13 @@ class ExperimentConfidenceTimelineDataPointTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "variantConfidences"
+     */
+    public function testPropertyVariantConfidences()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

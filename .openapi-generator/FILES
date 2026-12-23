@@ -393,6 +393,7 @@ docs/Model/ExperimentSegmentInsightVariant.md
 docs/Model/ExperimentSegmentInsights.md
 docs/Model/ExperimentVariant.md
 docs/Model/ExperimentVariantAllocation.md
+docs/Model/ExperimentVariantConfidence.md
 docs/Model/ExperimentVariantResult.md
 docs/Model/ExperimentVariantResultConfidence.md
 docs/Model/ExperimentVerdict.md
@@ -402,6 +403,10 @@ docs/Model/ExpiringPointsData.md
 docs/Model/Export.md
 docs/Model/ExportJob.md
 docs/Model/ExportJobDestination.md
+docs/Model/ExportJobDestinationCompression.md
+docs/Model/ExportJobDestinationFile.md
+docs/Model/ExportJobDestinationGCS.md
+docs/Model/ExportJobDestinationS3.md
 docs/Model/ExportJobLog.md
 docs/Model/ExportJobLogResult.md
 docs/Model/ExportJobStatus.md
@@ -515,12 +520,16 @@ docs/Model/IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification.
 docs/Model/IntegrationHubEventRecord.md
 docs/Model/IntegrationHubEventStatusUpdate.md
 docs/Model/IntegrationHubEventType.md
+docs/Model/IntegrationHubExpiringPointsJobParams.md
 docs/Model/IntegrationHubFlow.md
 docs/Model/IntegrationHubFlowConfig.md
 docs/Model/IntegrationHubFlowConfigResponse.md
 docs/Model/IntegrationHubFlowResponse.md
 docs/Model/IntegrationHubFlowWithConfig.md
 docs/Model/IntegrationHubInstance.md
+docs/Model/IntegrationHubJobCreated.md
+docs/Model/IntegrationHubJobParams.md
+docs/Model/IntegrationHubJobStatus.md
 docs/Model/IntegrationHubPaginatedEventPayload.md
 docs/Model/IntegrationHubPaginatedEventPayloadDataInner.md
 docs/Model/IntegrationProfileEntity.md
@@ -612,6 +621,7 @@ docs/Model/LoyaltyProgramLedgers.md
 docs/Model/LoyaltyProgramTransaction.md
 docs/Model/LoyaltySubLedger.md
 docs/Model/LoyaltyTier.md
+docs/Model/LoyaltyTransactionReference.md
 docs/Model/MCPCompleteOAuthSession.md
 docs/Model/MCPKey.md
 docs/Model/MCPOAuthClient.md
@@ -687,6 +697,7 @@ docs/Model/NewExportJob.md
 docs/Model/NewExternalInvitation.md
 docs/Model/NewGiveawaysPool.md
 docs/Model/NewIntegrationHubCoupons.md
+docs/Model/NewIntegrationHubJob.md
 docs/Model/NewInternalAudience.md
 docs/Model/NewInvitation.md
 docs/Model/NewInviteEmail.md
@@ -990,6 +1001,8 @@ docs/Model/UpdateRiskNotification.md
 docs/Model/UpdateRole.md
 docs/Model/UpdateStore.md
 docs/Model/UpdateSupportRequest.md
+docs/Model/UpdateTierBlock.md
+docs/Model/UpdateTierBlock1Program.md
 docs/Model/UpdateUser.md
 docs/Model/UseRewardEffectProps.md
 docs/Model/User.md
@@ -1398,6 +1411,7 @@ lib/Model/ExperimentSegmentInsightVariant.php
 lib/Model/ExperimentSegmentInsights.php
 lib/Model/ExperimentVariant.php
 lib/Model/ExperimentVariantAllocation.php
+lib/Model/ExperimentVariantConfidence.php
 lib/Model/ExperimentVariantResult.php
 lib/Model/ExperimentVariantResultConfidence.php
 lib/Model/ExperimentVerdict.php
@@ -1407,6 +1421,10 @@ lib/Model/ExpiringPointsData.php
 lib/Model/Export.php
 lib/Model/ExportJob.php
 lib/Model/ExportJobDestination.php
+lib/Model/ExportJobDestinationCompression.php
+lib/Model/ExportJobDestinationFile.php
+lib/Model/ExportJobDestinationGCS.php
+lib/Model/ExportJobDestinationS3.php
 lib/Model/ExportJobLog.php
 lib/Model/ExportJobLogResult.php
 lib/Model/ExportJobStatus.php
@@ -1520,12 +1538,16 @@ lib/Model/IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification.p
 lib/Model/IntegrationHubEventRecord.php
 lib/Model/IntegrationHubEventStatusUpdate.php
 lib/Model/IntegrationHubEventType.php
+lib/Model/IntegrationHubExpiringPointsJobParams.php
 lib/Model/IntegrationHubFlow.php
 lib/Model/IntegrationHubFlowConfig.php
 lib/Model/IntegrationHubFlowConfigResponse.php
 lib/Model/IntegrationHubFlowResponse.php
 lib/Model/IntegrationHubFlowWithConfig.php
 lib/Model/IntegrationHubInstance.php
+lib/Model/IntegrationHubJobCreated.php
+lib/Model/IntegrationHubJobParams.php
+lib/Model/IntegrationHubJobStatus.php
 lib/Model/IntegrationHubPaginatedEventPayload.php
 lib/Model/IntegrationHubPaginatedEventPayloadDataInner.php
 lib/Model/IntegrationProfileEntity.php
@@ -1617,6 +1639,7 @@ lib/Model/LoyaltyProgramLedgers.php
 lib/Model/LoyaltyProgramTransaction.php
 lib/Model/LoyaltySubLedger.php
 lib/Model/LoyaltyTier.php
+lib/Model/LoyaltyTransactionReference.php
 lib/Model/MCPCompleteOAuthSession.php
 lib/Model/MCPKey.php
 lib/Model/MCPOAuthClient.php
@@ -1693,6 +1716,7 @@ lib/Model/NewExportJob.php
 lib/Model/NewExternalInvitation.php
 lib/Model/NewGiveawaysPool.php
 lib/Model/NewIntegrationHubCoupons.php
+lib/Model/NewIntegrationHubJob.php
 lib/Model/NewInternalAudience.php
 lib/Model/NewInvitation.php
 lib/Model/NewInviteEmail.php
@@ -1996,6 +2020,8 @@ lib/Model/UpdateRiskNotification.php
 lib/Model/UpdateRole.php
 lib/Model/UpdateStore.php
 lib/Model/UpdateSupportRequest.php
+lib/Model/UpdateTierBlock.php
+lib/Model/UpdateTierBlock1Program.php
 lib/Model/UpdateUser.php
 lib/Model/UseRewardEffectProps.php
 lib/Model/User.php
@@ -2399,6 +2425,7 @@ test/Model/ExperimentSegmentInsightVariantTest.php
 test/Model/ExperimentSegmentInsightsTest.php
 test/Model/ExperimentTest.php
 test/Model/ExperimentVariantAllocationTest.php
+test/Model/ExperimentVariantConfidenceTest.php
 test/Model/ExperimentVariantResultConfidenceTest.php
 test/Model/ExperimentVariantResultTest.php
 test/Model/ExperimentVariantTest.php
@@ -2406,6 +2433,10 @@ test/Model/ExperimentVerdictResponseTest.php
 test/Model/ExperimentVerdictTest.php
 test/Model/ExpiringCardPointsDataTest.php
 test/Model/ExpiringPointsDataTest.php
+test/Model/ExportJobDestinationCompressionTest.php
+test/Model/ExportJobDestinationFileTest.php
+test/Model/ExportJobDestinationGCSTest.php
+test/Model/ExportJobDestinationS3Test.php
 test/Model/ExportJobDestinationTest.php
 test/Model/ExportJobLogResultTest.php
 test/Model/ExportJobLogTest.php
@@ -2522,12 +2553,16 @@ test/Model/IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotificationT
 test/Model/IntegrationHubEventRecordTest.php
 test/Model/IntegrationHubEventStatusUpdateTest.php
 test/Model/IntegrationHubEventTypeTest.php
+test/Model/IntegrationHubExpiringPointsJobParamsTest.php
 test/Model/IntegrationHubFlowConfigResponseTest.php
 test/Model/IntegrationHubFlowConfigTest.php
 test/Model/IntegrationHubFlowResponseTest.php
 test/Model/IntegrationHubFlowTest.php
 test/Model/IntegrationHubFlowWithConfigTest.php
 test/Model/IntegrationHubInstanceTest.php
+test/Model/IntegrationHubJobCreatedTest.php
+test/Model/IntegrationHubJobParamsTest.php
+test/Model/IntegrationHubJobStatusTest.php
 test/Model/IntegrationHubPaginatedEventPayloadDataInnerTest.php
 test/Model/IntegrationHubPaginatedEventPayloadTest.php
 test/Model/IntegrationProfileEntityTest.php
@@ -2619,6 +2654,7 @@ test/Model/LoyaltyProgramTransactionTest.php
 test/Model/LoyaltySubLedgerTest.php
 test/Model/LoyaltyTest.php
 test/Model/LoyaltyTierTest.php
+test/Model/LoyaltyTransactionReferenceTest.php
 test/Model/MCPCompleteOAuthSessionTest.php
 test/Model/MCPKeyTest.php
 test/Model/MCPOAuthClientTest.php
@@ -2694,6 +2730,7 @@ test/Model/NewExportJobTest.php
 test/Model/NewExternalInvitationTest.php
 test/Model/NewGiveawaysPoolTest.php
 test/Model/NewIntegrationHubCouponsTest.php
+test/Model/NewIntegrationHubJobTest.php
 test/Model/NewInternalAudienceTest.php
 test/Model/NewInvitationTest.php
 test/Model/NewInviteEmailTest.php
@@ -2997,6 +3034,8 @@ test/Model/UpdateRiskNotificationTest.php
 test/Model/UpdateRoleTest.php
 test/Model/UpdateStoreTest.php
 test/Model/UpdateSupportRequestTest.php
+test/Model/UpdateTierBlock1ProgramTest.php
+test/Model/UpdateTierBlockTest.php
 test/Model/UpdateUserTest.php
 test/Model/UseRewardEffectPropsTest.php
 test/Model/UserEntityTest.php

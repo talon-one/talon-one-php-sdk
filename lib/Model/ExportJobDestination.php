@@ -35,6 +35,7 @@ use \TalonOne\Client\ObjectSerializer;
  * ExportJobDestination Class Doc Comment
  *
  * @category Class
+ * @description Identifies where an export job writes its output. The &#x60;type&#x60; field selects the destination.
  * @package  TalonOne\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -42,10 +43,13 @@ use \TalonOne\Client\ObjectSerializer;
  */
 class ExportJobDestination implements ModelInterface, ArrayAccess, \JsonSerializable
 {
-    public const DISCRIMINATOR = null;
+    public const DISCRIMINATOR = 'type';
 
     /** Wire discriminator values mapped to generated model classes. */
     public const DISCRIMINATOR_MAPPING = [
+        'file' => \TalonOne\Client\Model\ExportJobDestinationFile::class,
+        'gcs' => \TalonOne\Client\Model\ExportJobDestinationGCS::class,
+        's3' => \TalonOne\Client\Model\ExportJobDestinationS3::class,
     ];
 
     /** Shape-disjoint container/primitive alternatives of a oneOf union. */
@@ -66,7 +70,7 @@ class ExportJobDestination implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     protected static $openAPITypes = [
         'type' => 'string',
-        'compression' => 'string',
+        'compression' => '\TalonOne\Client\Model\ExportJobDestinationCompression',
         'path' => 'string',
         'bucket' => 'string'
     ];
@@ -254,11 +258,9 @@ class ExportJobDestination implements ModelInterface, ArrayAccess, \JsonSerializ
         return self::$openAPIModelName;
     }
 
-    public const TYPE_GCS = 'gcs';
     public const TYPE_FILE = 'file';
-    public const COMPRESSION_ZIP = 'zip';
-    public const COMPRESSION_GZIP = 'gzip';
-    public const COMPRESSION_NONE = 'none';
+    public const TYPE_GCS = 'gcs';
+    public const TYPE_S3 = 's3';
 
     /**
      * Gets allowable values of the enum
@@ -268,22 +270,9 @@ class ExportJobDestination implements ModelInterface, ArrayAccess, \JsonSerializ
     public function getTypeAllowableValues()
     {
         return [
-            self::TYPE_GCS,
             self::TYPE_FILE,
-        ];
-    }
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getCompressionAllowableValues()
-    {
-        return [
-            self::COMPRESSION_ZIP,
-            self::COMPRESSION_GZIP,
-            self::COMPRESSION_NONE,
+            self::TYPE_GCS,
+            self::TYPE_S3,
         ];
     }
 
@@ -303,9 +292,12 @@ class ExportJobDestination implements ModelInterface, ArrayAccess, \JsonSerializ
     public function __construct(?array $data = null)
     {
         $this->setIfExists('type', $data ?? [], null);
-        $this->setIfExists('compression', $data ?? [], 'none');
+        $this->setIfExists('compression', $data ?? [], null);
         $this->setIfExists('path', $data ?? [], null);
         $this->setIfExists('bucket', $data ?? [], null);
+
+        // Initialize discriminator property with the model name.
+        $this->container['type'] = static::$openAPIModelName;
     }
 
     /**
@@ -347,25 +339,22 @@ class ExportJobDestination implements ModelInterface, ArrayAccess, \JsonSerializ
             );
         }
 
-        $allowedValues = $this->getCompressionAllowableValues();
-        if (!is_null($this->container['compression']) && !in_array($this->container['compression'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'compression', must be one of '%s'",
-                $this->container['compression'],
-                implode("', '", $allowedValues)
-            );
+        if ($this->container['path'] === null) {
+            $invalidProperties[] = "'path' can't be null";
         }
-
-        if (!is_null($this->container['path']) && (mb_strlen($this->container['path']) > 255)) {
+        if ((mb_strlen($this->container['path']) > 255)) {
             $invalidProperties[] = "invalid value for 'path', the character length must be smaller than or equal to 255.";
         }
 
-        if (!is_null($this->container['path']) && !preg_match("/^\/?[A-Za-z0-9_-][A-Za-z0-9._\/-]*$/", $this->container['path'])) {
+        if (!preg_match("/^\/?[A-Za-z0-9_-][A-Za-z0-9._\/-]*$/", $this->container['path'])) {
             $invalidProperties[] = "invalid value for 'path', must be conform to the pattern /^\/?[A-Za-z0-9_-][A-Za-z0-9._\/-]*$/.";
         }
 
-        if (!is_null($this->container['bucket']) && !preg_match("/^[a-z0-9][a-z0-9._-]{1,61}[a-z0-9]$/", $this->container['bucket'])) {
-            $invalidProperties[] = "invalid value for 'bucket', must be conform to the pattern /^[a-z0-9][a-z0-9._-]{1,61}[a-z0-9]$/.";
+        if ($this->container['bucket'] === null) {
+            $invalidProperties[] = "'bucket' can't be null";
+        }
+        if (!preg_match("/^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/", $this->container['bucket'])) {
+            $invalidProperties[] = "invalid value for 'bucket', must be conform to the pattern /^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/.";
         }
 
         return $invalidProperties;
@@ -396,7 +385,7 @@ class ExportJobDestination implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets type
      *
-     * @param string $type Destination type can be Google Cloud Storage (gcs) or file.
+     * @param string $type Identifies a local file destination.
      *
      * @return self
      */
@@ -423,7 +412,7 @@ class ExportJobDestination implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets compression
      *
-     * @return string|null
+     * @return \TalonOne\Client\Model\ExportJobDestinationCompression|null
      */
     public function getCompression()
     {
@@ -433,7 +422,7 @@ class ExportJobDestination implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets compression
      *
-     * @param string|null $compression Compression applied to the exported file.
+     * @param \TalonOne\Client\Model\ExportJobDestinationCompression|null $compression compression
      *
      * @return self
      */
@@ -441,16 +430,6 @@ class ExportJobDestination implements ModelInterface, ArrayAccess, \JsonSerializ
     {
         if (is_null($compression)) {
             throw new \InvalidArgumentException('non-nullable compression cannot be null');
-        }
-        $allowedValues = $this->getCompressionAllowableValues();
-        if (!in_array($compression, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'compression', must be one of '%s'",
-                    $compression,
-                    implode("', '", $allowedValues)
-                )
-            );
         }
         $this->container['compression'] = $compression;
 
@@ -460,7 +439,7 @@ class ExportJobDestination implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets path
      *
-     * @return string|null
+     * @return string
      */
     public function getPath()
     {
@@ -470,7 +449,7 @@ class ExportJobDestination implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets path
      *
-     * @param string|null $path Directory on the exporter host where the file is written. Required for file destinations; must be omitted for gcs.
+     * @param string $path Directory on the exporter host where the file is written.
      *
      * @return self
      */
@@ -494,7 +473,7 @@ class ExportJobDestination implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets bucket
      *
-     * @return string|null
+     * @return string
      */
     public function getBucket()
     {
@@ -504,7 +483,7 @@ class ExportJobDestination implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets bucket
      *
-     * @param string|null $bucket GCS bucket name for storage. Absent for file.
+     * @param string $bucket Amazon S3 bucket where the export is written.
      *
      * @return self
      */
@@ -514,8 +493,8 @@ class ExportJobDestination implements ModelInterface, ArrayAccess, \JsonSerializ
             throw new \InvalidArgumentException('non-nullable bucket cannot be null');
         }
 
-        if ((!preg_match("/^[a-z0-9][a-z0-9._-]{1,61}[a-z0-9]$/", ObjectSerializer::toString($bucket)))) {
-            throw new \InvalidArgumentException("invalid value for \$bucket when calling ExportJobDestination., must conform to the pattern /^[a-z0-9][a-z0-9._-]{1,61}[a-z0-9]$/.");
+        if ((!preg_match("/^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/", ObjectSerializer::toString($bucket)))) {
+            throw new \InvalidArgumentException("invalid value for \$bucket when calling ExportJobDestination., must conform to the pattern /^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/.");
         }
 
         $this->container['bucket'] = $bucket;
