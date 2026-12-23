@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **applicationId** | **int** | The ID of the Application that owns this entity. |
 **accountId** | **int** | The ID of the account that owns this entity. |
 **id** | **int** | Unique ID for this entity. |
-**action** | **string** | The limitable action of the limit counter. |
+**action** | **string** | The limitable action of the limit counter. For example: - &#x60;setDiscount&#x60; - &#x60;setDiscountEffect&#x60; - &#x60;createCoupon&#x60; - &#x60;redeemCoupon&#x60; - &#x60;createReferral&#x60; - &#x60;redeemReferral&#x60; - &#x60;createLoyaltyPoints&#x60; - &#x60;createLoyaltyPointsEffect&#x60; - &#x60;redeemLoyaltyPoints&#x60; - &#x60;redeemLoyaltyPointsEffect&#x60; - &#x60;awardGiveaway&#x60; - &#x60;customEffect&#x60; - &#x60;callApi&#x60; - &#x60;addFreeItemEffect&#x60; |
 **profileId** | **int** | The profile ID for which this limit counter is used. | [optional]
 **profileIntegrationId** | **string** | The profile integration ID for which this limit counter is used. | [optional]
 **couponId** | **int** | The internal coupon ID for which this limit counter is used. | [optional]

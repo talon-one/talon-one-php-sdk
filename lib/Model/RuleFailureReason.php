@@ -923,7 +923,7 @@ class RuleFailureReason implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets budgetAction
      *
-     * @param string|null $budgetAction The limitable action of the budget limit that was reached.
+     * @param string|null $budgetAction The limitable action of the budget limit that was reached. For example: - `setDiscount` - `setDiscountEffect` - `createCoupon` - `redeemCoupon` - `createReferral` - `redeemReferral` - `createLoyaltyPoints` - `createLoyaltyPointsEffect` - `redeemLoyaltyPoints` - `redeemLoyaltyPointsEffect` - `awardGiveaway` - `customEffect` - `callApi` - `addFreeItemEffect`
      *
      * @return self
      */

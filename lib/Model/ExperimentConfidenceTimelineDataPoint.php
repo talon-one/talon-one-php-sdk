@@ -66,7 +66,8 @@ class ExperimentConfidenceTimelineDataPoint implements ModelInterface, ArrayAcce
      */
     protected static $openAPITypes = [
         'date' => '\DateTime',
-        'confidence' => '\TalonOne\Client\Model\ExperimentVariantResultConfidence'
+        'confidence' => '\TalonOne\Client\Model\ExperimentVariantResultConfidence',
+        'variantConfidences' => '\TalonOne\Client\Model\ExperimentVariantConfidence[]'
     ];
 
     /**
@@ -78,7 +79,8 @@ class ExperimentConfidenceTimelineDataPoint implements ModelInterface, ArrayAcce
      */
     protected static $openAPIFormats = [
         'date' => 'date-time',
-        'confidence' => null
+        'confidence' => null,
+        'variantConfidences' => null
     ];
 
     /**
@@ -88,7 +90,8 @@ class ExperimentConfidenceTimelineDataPoint implements ModelInterface, ArrayAcce
      */
     protected static array $openAPINullables = [
         'date' => false,
-        'confidence' => false
+        'confidence' => false,
+        'variantConfidences' => false
     ];
 
     /**
@@ -178,7 +181,8 @@ class ExperimentConfidenceTimelineDataPoint implements ModelInterface, ArrayAcce
      */
     protected static $attributeMap = [
         'date' => 'date',
-        'confidence' => 'confidence'
+        'confidence' => 'confidence',
+        'variantConfidences' => 'variantConfidences'
     ];
 
     /**
@@ -188,7 +192,8 @@ class ExperimentConfidenceTimelineDataPoint implements ModelInterface, ArrayAcce
      */
     protected static $setters = [
         'date' => 'setDate',
-        'confidence' => 'setConfidence'
+        'confidence' => 'setConfidence',
+        'variantConfidences' => 'setVariantConfidences'
     ];
 
     /**
@@ -198,7 +203,8 @@ class ExperimentConfidenceTimelineDataPoint implements ModelInterface, ArrayAcce
      */
     protected static $getters = [
         'date' => 'getDate',
-        'confidence' => 'getConfidence'
+        'confidence' => 'getConfidence',
+        'variantConfidences' => 'getVariantConfidences'
     ];
 
     /**
@@ -260,6 +266,7 @@ class ExperimentConfidenceTimelineDataPoint implements ModelInterface, ArrayAcce
     {
         $this->setIfExists('date', $data ?? [], null);
         $this->setIfExists('confidence', $data ?? [], null);
+        $this->setIfExists('variantConfidences', $data ?? [], null);
     }
 
     /**
@@ -341,6 +348,7 @@ class ExperimentConfidenceTimelineDataPoint implements ModelInterface, ArrayAcce
      * Gets confidence
      *
      * @return \TalonOne\Client\Model\ExperimentVariantResultConfidence
+     * @deprecated
      */
     public function getConfidence()
     {
@@ -350,9 +358,10 @@ class ExperimentConfidenceTimelineDataPoint implements ModelInterface, ArrayAcce
     /**
      * Sets confidence
      *
-     * @param \TalonOne\Client\Model\ExperimentVariantResultConfidence $confidence confidence
+     * @param \TalonOne\Client\Model\ExperimentVariantResultConfidence $confidence **Deprecated.** Use `variantConfidences` instead. Still returned for backwards compatibility, but only covers the baseline variant and the first test variant. Confidence for any other variants is not included.
      *
      * @return self
+     * @deprecated
      */
     public function setConfidence($confidence)
     {
@@ -360,6 +369,33 @@ class ExperimentConfidenceTimelineDataPoint implements ModelInterface, ArrayAcce
             throw new \InvalidArgumentException('non-nullable confidence cannot be null');
         }
         $this->container['confidence'] = $confidence;
+
+        return $this;
+    }
+
+    /**
+     * Gets variantConfidences
+     *
+     * @return \TalonOne\Client\Model\ExperimentVariantConfidence[]|null
+     */
+    public function getVariantConfidences()
+    {
+        return $this->container['variantConfidences'];
+    }
+
+    /**
+     * Sets variantConfidences
+     *
+     * @param \TalonOne\Client\Model\ExperimentVariantConfidence[]|null $variantConfidences Per-variant confidence relative to the baseline variant (`order: 0`), with one entry per test variant. Empty until there is sufficient data for all test variants.
+     *
+     * @return self
+     */
+    public function setVariantConfidences($variantConfidences)
+    {
+        if (is_null($variantConfidences)) {
+            throw new \InvalidArgumentException('non-nullable variantConfidences cannot be null');
+        }
+        $this->container['variantConfidences'] = $variantConfidences;
 
         return $this;
     }

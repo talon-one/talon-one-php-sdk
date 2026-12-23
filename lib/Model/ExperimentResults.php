@@ -341,6 +341,7 @@ class ExperimentResults implements ModelInterface, ArrayAccess, \JsonSerializabl
      * Gets confidence
      *
      * @return \TalonOne\Client\Model\ExperimentVariantResultConfidence
+     * @deprecated
      */
     public function getConfidence()
     {
@@ -350,9 +351,10 @@ class ExperimentResults implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets confidence
      *
-     * @param \TalonOne\Client\Model\ExperimentVariantResultConfidence $confidence confidence
+     * @param \TalonOne\Client\Model\ExperimentVariantResultConfidence $confidence **Deprecated.** Use the `confidence` property of each `ExperimentVariantResult` instead. Still returned for backwards compatibility, but only contains the confidence of the variant with `order: 1` relative to the baseline variant (`order: 0`). Confidence for any other variants is not included.
      *
      * @return self
+     * @deprecated
      */
     public function setConfidence($confidence)
     {

@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * ConnectedToSessionCheckEventBlockTest Class Doc Comment
  *
  * @category    Class
- * @description A variant of &#x60;CheckEventBlock&#x60; for the &#x60;connectedToSession&#x60; operator, which checks whether the event has a connected session.
+ * @description ConnectedToSessionCheckEventBlock
  * @package     TalonOne\Client
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -80,9 +80,63 @@ class ConnectedToSessionCheckEventBlockTest extends TestCase
     }
 
     /**
+     * Test attribute "id"
+     */
+    public function testPropertyId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "type"
+     */
+    public function testPropertyType()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "tags"
+     */
+    public function testPropertyTags()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "operator"
      */
     public function testPropertyOperator()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "eventType"
+     */
+    public function testPropertyEventType()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "matchers"
+     */
+    public function testPropertyMatchers()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "onFailure"
+     */
+    public function testPropertyOnFailure()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

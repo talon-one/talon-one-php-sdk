@@ -35,7 +35,6 @@ use \TalonOne\Client\ObjectSerializer;
  * OfTypeCheckEventBlock Class Doc Comment
  *
  * @category Class
- * @description A variant of &#x60;CheckEventBlock&#x60; for the &#x60;ofType&#x60; operator, which checks the type of the event.
  * @package  TalonOne\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -66,9 +65,13 @@ class OfTypeCheckEventBlock implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $openAPITypes = [
+        'id' => 'string',
+        'type' => 'string',
+        'tags' => 'string[]',
         'operator' => 'string',
         'eventType' => 'string',
-        'matchers' => '\TalonOne\Client\Model\Block[]'
+        'matchers' => '\TalonOne\Client\Model\Block[]',
+        'onFailure' => '\TalonOne\Client\Model\Block[]'
     ];
 
     /**
@@ -79,9 +82,13 @@ class OfTypeCheckEventBlock implements ModelInterface, ArrayAccess, \JsonSeriali
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'id' => null,
+        'type' => null,
+        'tags' => null,
         'operator' => null,
         'eventType' => null,
-        'matchers' => null
+        'matchers' => null,
+        'onFailure' => null
     ];
 
     /**
@@ -90,9 +97,13 @@ class OfTypeCheckEventBlock implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'id' => false,
+        'type' => false,
+        'tags' => false,
         'operator' => false,
         'eventType' => false,
-        'matchers' => false
+        'matchers' => false,
+        'onFailure' => false
     ];
 
     /**
@@ -181,9 +192,13 @@ class OfTypeCheckEventBlock implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $attributeMap = [
+        'id' => 'id',
+        'type' => 'type',
+        'tags' => 'tags',
         'operator' => 'operator',
         'eventType' => 'eventType',
-        'matchers' => 'matchers'
+        'matchers' => 'matchers',
+        'onFailure' => 'onFailure'
     ];
 
     /**
@@ -192,9 +207,13 @@ class OfTypeCheckEventBlock implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $setters = [
+        'id' => 'setId',
+        'type' => 'setType',
+        'tags' => 'setTags',
         'operator' => 'setOperator',
         'eventType' => 'setEventType',
-        'matchers' => 'setMatchers'
+        'matchers' => 'setMatchers',
+        'onFailure' => 'setOnFailure'
     ];
 
     /**
@@ -203,9 +222,13 @@ class OfTypeCheckEventBlock implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $getters = [
+        'id' => 'getId',
+        'type' => 'getType',
+        'tags' => 'getTags',
         'operator' => 'getOperator',
         'eventType' => 'getEventType',
-        'matchers' => 'getMatchers'
+        'matchers' => 'getMatchers',
+        'onFailure' => 'getOnFailure'
     ];
 
     /**
@@ -249,7 +272,20 @@ class OfTypeCheckEventBlock implements ModelInterface, ArrayAccess, \JsonSeriali
         return self::$openAPIModelName;
     }
 
+    public const TYPE_CHECK_EVENT = 'checkEvent';
     public const OPERATOR_OF_TYPE = 'ofType';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getTypeAllowableValues()
+    {
+        return [
+            self::TYPE_CHECK_EVENT,
+        ];
+    }
 
     /**
      * Gets allowable values of the enum
@@ -278,9 +314,13 @@ class OfTypeCheckEventBlock implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('id', $data ?? [], null);
+        $this->setIfExists('type', $data ?? [], null);
+        $this->setIfExists('tags', $data ?? [], null);
         $this->setIfExists('operator', $data ?? [], null);
         $this->setIfExists('eventType', $data ?? [], null);
         $this->setIfExists('matchers', $data ?? [], null);
+        $this->setIfExists('onFailure', $data ?? [], null);
     }
 
     /**
@@ -310,6 +350,21 @@ class OfTypeCheckEventBlock implements ModelInterface, ArrayAccess, \JsonSeriali
     {
         $invalidProperties = [];
 
+        if ($this->container['type'] === null) {
+            $invalidProperties[] = "'type' can't be null";
+        }
+        $allowedValues = $this->getTypeAllowableValues();
+        if (!is_null($this->container['type']) && !in_array($this->container['type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'type', must be one of '%s'",
+                $this->container['type'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if ($this->container['operator'] === null) {
+            $invalidProperties[] = "'operator' can't be null";
+        }
         $allowedValues = $this->getOperatorAllowableValues();
         if (!is_null($this->container['operator']) && !in_array($this->container['operator'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -338,9 +393,100 @@ class OfTypeCheckEventBlock implements ModelInterface, ArrayAccess, \JsonSeriali
 
 
     /**
-     * Gets operator
+     * Gets id
      *
      * @return string|null
+     */
+    public function getId()
+    {
+        return $this->container['id'];
+    }
+
+    /**
+     * Sets id
+     *
+     * @param string|null $id Unique identifier for this block.
+     *
+     * @return self
+     */
+    public function setId($id)
+    {
+        if (is_null($id)) {
+            throw new \InvalidArgumentException('non-nullable id cannot be null');
+        }
+        $this->container['id'] = $id;
+
+        return $this;
+    }
+
+    /**
+     * Gets type
+     *
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->container['type'];
+    }
+
+    /**
+     * Sets type
+     *
+     * @param string $type A block discriminator of type `checkEvent`.
+     *
+     * @return self
+     */
+    public function setType($type)
+    {
+        if (is_null($type)) {
+            throw new \InvalidArgumentException('non-nullable type cannot be null');
+        }
+        $allowedValues = $this->getTypeAllowableValues();
+        if (!in_array($type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'type', must be one of '%s'",
+                    $type,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['type'] = $type;
+
+        return $this;
+    }
+
+    /**
+     * Gets tags
+     *
+     * @return string[]|null
+     */
+    public function getTags()
+    {
+        return $this->container['tags'];
+    }
+
+    /**
+     * Sets tags
+     *
+     * @param string[]|null $tags Semantic labels attached to this block.
+     *
+     * @return self
+     */
+    public function setTags($tags)
+    {
+        if (is_null($tags)) {
+            throw new \InvalidArgumentException('non-nullable tags cannot be null');
+        }
+        $this->container['tags'] = $tags;
+
+        return $this;
+    }
+
+    /**
+     * Gets operator
+     *
+     * @return string
      */
     public function getOperator()
     {
@@ -350,7 +496,7 @@ class OfTypeCheckEventBlock implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets operator
      *
-     * @param string|null $operator The operator applied to the event. Must be `ofType`.
+     * @param string $operator The operator applied to the event. Must be `ofType`.
      *
      * @return self
      */
@@ -424,6 +570,33 @@ class OfTypeCheckEventBlock implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable matchers cannot be null');
         }
         $this->container['matchers'] = $matchers;
+
+        return $this;
+    }
+
+    /**
+     * Gets onFailure
+     *
+     * @return \TalonOne\Client\Model\Block[]|null
+     */
+    public function getOnFailure()
+    {
+        return $this->container['onFailure'];
+    }
+
+    /**
+     * Sets onFailure
+     *
+     * @param \TalonOne\Client\Model\Block[]|null $onFailure Promotion blocks evaluated when this block fails or returns false.
+     *
+     * @return self
+     */
+    public function setOnFailure($onFailure)
+    {
+        if (is_null($onFailure)) {
+            throw new \InvalidArgumentException('non-nullable onFailure cannot be null');
+        }
+        $this->container['onFailure'] = $onFailure;
 
         return $this;
     }

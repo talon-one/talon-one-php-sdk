@@ -83,7 +83,8 @@ class LoyaltyCardPointsAddedDeductedNotification implements ModelInterface, Arra
         'transactionUUID' => 'string',
         'created' => '\DateTime',
         'awaitsActivation' => 'bool',
-        'validityDuration' => 'string'
+        'validityDuration' => 'string',
+        'referenceTransactions' => '\TalonOne\Client\Model\LoyaltyTransactionReference[]'
     ];
 
     /**
@@ -112,7 +113,8 @@ class LoyaltyCardPointsAddedDeductedNotification implements ModelInterface, Arra
         'transactionUUID' => 'uuid',
         'created' => 'date-time',
         'awaitsActivation' => null,
-        'validityDuration' => null
+        'validityDuration' => null,
+        'referenceTransactions' => null
     ];
 
     /**
@@ -139,7 +141,8 @@ class LoyaltyCardPointsAddedDeductedNotification implements ModelInterface, Arra
         'transactionUUID' => false,
         'created' => false,
         'awaitsActivation' => false,
-        'validityDuration' => false
+        'validityDuration' => false,
+        'referenceTransactions' => false
     ];
 
     /**
@@ -246,7 +249,8 @@ class LoyaltyCardPointsAddedDeductedNotification implements ModelInterface, Arra
         'transactionUUID' => 'TransactionUUID',
         'created' => 'Created',
         'awaitsActivation' => 'AwaitsActivation',
-        'validityDuration' => 'ValidityDuration'
+        'validityDuration' => 'ValidityDuration',
+        'referenceTransactions' => 'ReferenceTransactions'
     ];
 
     /**
@@ -273,7 +277,8 @@ class LoyaltyCardPointsAddedDeductedNotification implements ModelInterface, Arra
         'transactionUUID' => 'setTransactionUUID',
         'created' => 'setCreated',
         'awaitsActivation' => 'setAwaitsActivation',
-        'validityDuration' => 'setValidityDuration'
+        'validityDuration' => 'setValidityDuration',
+        'referenceTransactions' => 'setReferenceTransactions'
     ];
 
     /**
@@ -300,7 +305,8 @@ class LoyaltyCardPointsAddedDeductedNotification implements ModelInterface, Arra
         'transactionUUID' => 'getTransactionUUID',
         'created' => 'getCreated',
         'awaitsActivation' => 'getAwaitsActivation',
-        'validityDuration' => 'getValidityDuration'
+        'validityDuration' => 'getValidityDuration',
+        'referenceTransactions' => 'getReferenceTransactions'
     ];
 
     /**
@@ -426,6 +432,7 @@ class LoyaltyCardPointsAddedDeductedNotification implements ModelInterface, Arra
         $this->setIfExists('created', $data ?? [], null);
         $this->setIfExists('awaitsActivation', $data ?? [], null);
         $this->setIfExists('validityDuration', $data ?? [], null);
+        $this->setIfExists('referenceTransactions', $data ?? [], null);
     }
 
     /**
@@ -1086,6 +1093,33 @@ class LoyaltyCardPointsAddedDeductedNotification implements ModelInterface, Arra
             throw new \InvalidArgumentException('non-nullable validityDuration cannot be null');
         }
         $this->container['validityDuration'] = $validityDuration;
+
+        return $this;
+    }
+
+    /**
+     * Gets referenceTransactions
+     *
+     * @return \TalonOne\Client\Model\LoyaltyTransactionReference[]|null
+     */
+    public function getReferenceTransactions()
+    {
+        return $this->container['referenceTransactions'];
+    }
+
+    /**
+     * Sets referenceTransactions
+     *
+     * @param \TalonOne\Client\Model\LoyaltyTransactionReference[]|null $referenceTransactions The addition transactions from which points were subtracted in the points  deduction, in the order that the transactions were used. This property is  returned only for deductions.
+     *
+     * @return self
+     */
+    public function setReferenceTransactions($referenceTransactions)
+    {
+        if (is_null($referenceTransactions)) {
+            throw new \InvalidArgumentException('non-nullable referenceTransactions cannot be null');
+        }
+        $this->container['referenceTransactions'] = $referenceTransactions;
 
         return $this;
     }

@@ -35,7 +35,6 @@ use \TalonOne\Client\ObjectSerializer;
  * ConnectedToSessionCheckEventBlock Class Doc Comment
  *
  * @category Class
- * @description A variant of &#x60;CheckEventBlock&#x60; for the &#x60;connectedToSession&#x60; operator, which checks whether the event has a connected session.
  * @package  TalonOne\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -66,7 +65,13 @@ class ConnectedToSessionCheckEventBlock implements ModelInterface, ArrayAccess, 
      * @var string[]
      */
     protected static $openAPITypes = [
-        'operator' => 'string'
+        'id' => 'string',
+        'type' => 'string',
+        'tags' => 'string[]',
+        'operator' => 'string',
+        'eventType' => 'string',
+        'matchers' => '\TalonOne\Client\Model\Block[]',
+        'onFailure' => '\TalonOne\Client\Model\Block[]'
     ];
 
     /**
@@ -77,7 +82,13 @@ class ConnectedToSessionCheckEventBlock implements ModelInterface, ArrayAccess, 
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'operator' => null
+        'id' => null,
+        'type' => null,
+        'tags' => null,
+        'operator' => null,
+        'eventType' => null,
+        'matchers' => null,
+        'onFailure' => null
     ];
 
     /**
@@ -86,7 +97,13 @@ class ConnectedToSessionCheckEventBlock implements ModelInterface, ArrayAccess, 
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'operator' => false
+        'id' => false,
+        'type' => false,
+        'tags' => false,
+        'operator' => false,
+        'eventType' => false,
+        'matchers' => false,
+        'onFailure' => false
     ];
 
     /**
@@ -175,7 +192,13 @@ class ConnectedToSessionCheckEventBlock implements ModelInterface, ArrayAccess, 
      * @var string[]
      */
     protected static $attributeMap = [
-        'operator' => 'operator'
+        'id' => 'id',
+        'type' => 'type',
+        'tags' => 'tags',
+        'operator' => 'operator',
+        'eventType' => 'eventType',
+        'matchers' => 'matchers',
+        'onFailure' => 'onFailure'
     ];
 
     /**
@@ -184,7 +207,13 @@ class ConnectedToSessionCheckEventBlock implements ModelInterface, ArrayAccess, 
      * @var string[]
      */
     protected static $setters = [
-        'operator' => 'setOperator'
+        'id' => 'setId',
+        'type' => 'setType',
+        'tags' => 'setTags',
+        'operator' => 'setOperator',
+        'eventType' => 'setEventType',
+        'matchers' => 'setMatchers',
+        'onFailure' => 'setOnFailure'
     ];
 
     /**
@@ -193,7 +222,13 @@ class ConnectedToSessionCheckEventBlock implements ModelInterface, ArrayAccess, 
      * @var string[]
      */
     protected static $getters = [
-        'operator' => 'getOperator'
+        'id' => 'getId',
+        'type' => 'getType',
+        'tags' => 'getTags',
+        'operator' => 'getOperator',
+        'eventType' => 'getEventType',
+        'matchers' => 'getMatchers',
+        'onFailure' => 'getOnFailure'
     ];
 
     /**
@@ -237,7 +272,20 @@ class ConnectedToSessionCheckEventBlock implements ModelInterface, ArrayAccess, 
         return self::$openAPIModelName;
     }
 
+    public const TYPE_CHECK_EVENT = 'checkEvent';
     public const OPERATOR_CONNECTED_TO_SESSION = 'connectedToSession';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getTypeAllowableValues()
+    {
+        return [
+            self::TYPE_CHECK_EVENT,
+        ];
+    }
 
     /**
      * Gets allowable values of the enum
@@ -266,7 +314,13 @@ class ConnectedToSessionCheckEventBlock implements ModelInterface, ArrayAccess, 
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('id', $data ?? [], null);
+        $this->setIfExists('type', $data ?? [], null);
+        $this->setIfExists('tags', $data ?? [], null);
         $this->setIfExists('operator', $data ?? [], null);
+        $this->setIfExists('eventType', $data ?? [], null);
+        $this->setIfExists('matchers', $data ?? [], null);
+        $this->setIfExists('onFailure', $data ?? [], null);
     }
 
     /**
@@ -296,6 +350,21 @@ class ConnectedToSessionCheckEventBlock implements ModelInterface, ArrayAccess, 
     {
         $invalidProperties = [];
 
+        if ($this->container['type'] === null) {
+            $invalidProperties[] = "'type' can't be null";
+        }
+        $allowedValues = $this->getTypeAllowableValues();
+        if (!is_null($this->container['type']) && !in_array($this->container['type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'type', must be one of '%s'",
+                $this->container['type'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if ($this->container['operator'] === null) {
+            $invalidProperties[] = "'operator' can't be null";
+        }
         $allowedValues = $this->getOperatorAllowableValues();
         if (!is_null($this->container['operator']) && !in_array($this->container['operator'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -321,9 +390,100 @@ class ConnectedToSessionCheckEventBlock implements ModelInterface, ArrayAccess, 
 
 
     /**
-     * Gets operator
+     * Gets id
      *
      * @return string|null
+     */
+    public function getId()
+    {
+        return $this->container['id'];
+    }
+
+    /**
+     * Sets id
+     *
+     * @param string|null $id Unique identifier for this block.
+     *
+     * @return self
+     */
+    public function setId($id)
+    {
+        if (is_null($id)) {
+            throw new \InvalidArgumentException('non-nullable id cannot be null');
+        }
+        $this->container['id'] = $id;
+
+        return $this;
+    }
+
+    /**
+     * Gets type
+     *
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->container['type'];
+    }
+
+    /**
+     * Sets type
+     *
+     * @param string $type A block discriminator of type `checkEvent`.
+     *
+     * @return self
+     */
+    public function setType($type)
+    {
+        if (is_null($type)) {
+            throw new \InvalidArgumentException('non-nullable type cannot be null');
+        }
+        $allowedValues = $this->getTypeAllowableValues();
+        if (!in_array($type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'type', must be one of '%s'",
+                    $type,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['type'] = $type;
+
+        return $this;
+    }
+
+    /**
+     * Gets tags
+     *
+     * @return string[]|null
+     */
+    public function getTags()
+    {
+        return $this->container['tags'];
+    }
+
+    /**
+     * Sets tags
+     *
+     * @param string[]|null $tags Semantic labels attached to this block.
+     *
+     * @return self
+     */
+    public function setTags($tags)
+    {
+        if (is_null($tags)) {
+            throw new \InvalidArgumentException('non-nullable tags cannot be null');
+        }
+        $this->container['tags'] = $tags;
+
+        return $this;
+    }
+
+    /**
+     * Gets operator
+     *
+     * @return string
      */
     public function getOperator()
     {
@@ -333,7 +493,7 @@ class ConnectedToSessionCheckEventBlock implements ModelInterface, ArrayAccess, 
     /**
      * Sets operator
      *
-     * @param string|null $operator The operator applied to the event. Must be `connectedToSession`.
+     * @param string $operator The operator applied to the event. Must be `connectedToSession`.
      *
      * @return self
      */
@@ -353,6 +513,87 @@ class ConnectedToSessionCheckEventBlock implements ModelInterface, ArrayAccess, 
             );
         }
         $this->container['operator'] = $operator;
+
+        return $this;
+    }
+
+    /**
+     * Gets eventType
+     *
+     * @return string|null
+     */
+    public function getEventType()
+    {
+        return $this->container['eventType'];
+    }
+
+    /**
+     * Sets eventType
+     *
+     * @param string|null $eventType The event type to check against. Required for `ofType` and not allowed for `connectedToSession`.
+     *
+     * @return self
+     */
+    public function setEventType($eventType)
+    {
+        if (is_null($eventType)) {
+            throw new \InvalidArgumentException('non-nullable eventType cannot be null');
+        }
+        $this->container['eventType'] = $eventType;
+
+        return $this;
+    }
+
+    /**
+     * Gets matchers
+     *
+     * @return \TalonOne\Client\Model\Block[]|null
+     */
+    public function getMatchers()
+    {
+        return $this->container['matchers'];
+    }
+
+    /**
+     * Sets matchers
+     *
+     * @param \TalonOne\Client\Model\Block[]|null $matchers Conditions on the event's attributes. All must pass. A bare `attribute` name refers to an event attribute. Not allowed for `connectedToSession`. In requests, each must be a `checkAttribute` block without `onFailure`.
+     *
+     * @return self
+     */
+    public function setMatchers($matchers)
+    {
+        if (is_null($matchers)) {
+            throw new \InvalidArgumentException('non-nullable matchers cannot be null');
+        }
+        $this->container['matchers'] = $matchers;
+
+        return $this;
+    }
+
+    /**
+     * Gets onFailure
+     *
+     * @return \TalonOne\Client\Model\Block[]|null
+     */
+    public function getOnFailure()
+    {
+        return $this->container['onFailure'];
+    }
+
+    /**
+     * Sets onFailure
+     *
+     * @param \TalonOne\Client\Model\Block[]|null $onFailure Promotion blocks evaluated when this block fails or returns false.
+     *
+     * @return self
+     */
+    public function setOnFailure($onFailure)
+    {
+        if (is_null($onFailure)) {
+            throw new \InvalidArgumentException('non-nullable onFailure cannot be null');
+        }
+        $this->container['onFailure'] = $onFailure;
 
         return $this;
     }

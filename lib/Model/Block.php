@@ -75,6 +75,7 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
         'updateAudienceMembership' => \TalonOne\Client\Model\UpdateAudienceMembershipBlock::class,
         'updateLoyaltyPointsExpiry' => \TalonOne\Client\Model\UpdateLoyaltyPointsExpiryBlock::class,
         'updateLoyaltyProgramMembership' => \TalonOne\Client\Model\UpdateLoyaltyProgramMembershipBlock::class,
+        'updateTier' => \TalonOne\Client\Model\UpdateTierBlock::class,
     ];
 
     /** Shape-disjoint container/primitive alternatives of a oneOf union. */
@@ -126,7 +127,7 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
         'values' => '\TalonOne\Client\Model\LocationCheckAttributeBlock1Values',
         'count' => 'mixed',
         'audience' => '\TalonOne\Client\Model\AudienceBlockReference',
-        'program' => '\TalonOne\Client\Model\LoyaltyProgramBlockReference',
+        'program' => '\TalonOne\Client\Model\UpdateTierBlock1Program',
         'subledger' => 'string',
         'balance' => 'string',
         'redeem' => 'bool',
@@ -153,7 +154,8 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
         'tier' => '\TalonOne\Client\Model\TierBlockReference',
         'awaitsActivation' => 'bool',
         'validityDuration' => 'string',
-        'pendingDuration' => 'string'
+        'pendingDuration' => 'string',
+        'reason' => 'string'
     ];
 
     /**
@@ -223,7 +225,8 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
         'tier' => null,
         'awaitsActivation' => null,
         'validityDuration' => null,
-        'pendingDuration' => null
+        'pendingDuration' => null,
+        'reason' => null
     ];
 
     /**
@@ -291,7 +294,8 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
         'tier' => false,
         'awaitsActivation' => false,
         'validityDuration' => false,
-        'pendingDuration' => false
+        'pendingDuration' => false,
+        'reason' => false
     ];
 
     /**
@@ -439,7 +443,8 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
         'tier' => 'tier',
         'awaitsActivation' => 'awaitsActivation',
         'validityDuration' => 'validityDuration',
-        'pendingDuration' => 'pendingDuration'
+        'pendingDuration' => 'pendingDuration',
+        'reason' => 'reason'
     ];
 
     /**
@@ -507,7 +512,8 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
         'tier' => 'setTier',
         'awaitsActivation' => 'setAwaitsActivation',
         'validityDuration' => 'setValidityDuration',
-        'pendingDuration' => 'setPendingDuration'
+        'pendingDuration' => 'setPendingDuration',
+        'reason' => 'setReason'
     ];
 
     /**
@@ -575,7 +581,8 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
         'tier' => 'getTier',
         'awaitsActivation' => 'getAwaitsActivation',
         'validityDuration' => 'getValidityDuration',
-        'pendingDuration' => 'getPendingDuration'
+        'pendingDuration' => 'getPendingDuration',
+        'reason' => 'getReason'
     ];
 
     /**
@@ -619,8 +626,7 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
-    public const OPERATOR_MEMBER = 'member';
-    public const OPERATOR_NOT_MEMBER = 'not(member)';
+    public const OPERATOR_BOOST = 'boost';
     public const SCOPE_ITEM = 'item';
     public const SCOPE_CART = 'cart';
     public const SCOPE_ADDITIONAL_COST = 'additionalCost';
@@ -655,8 +661,7 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
     public function getOperatorAllowableValues()
     {
         return [
-            self::OPERATOR_MEMBER,
-            self::OPERATOR_NOT_MEMBER,
+            self::OPERATOR_BOOST,
         ];
     }
 
@@ -815,6 +820,7 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('awaitsActivation', $data ?? [], null);
         $this->setIfExists('validityDuration', $data ?? [], null);
         $this->setIfExists('pendingDuration', $data ?? [], null);
+        $this->setIfExists('reason', $data ?? [], null);
 
         // Initialize discriminator property with the model name.
         $this->container['type'] = static::$openAPIModelName;
@@ -997,6 +1003,9 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['storeInSession'] === null) {
             $invalidProperties[] = "'storeInSession' can't be null";
         }
+        if ($this->container['expiryDate'] === null && !$this->isNullableSetToNull('expiryDate')) {
+            $invalidProperties[] = "'expiryDate' is required";
+        }
         if ($this->container['friendId'] === null) {
             $invalidProperties[] = "'friendId' can't be null";
         }
@@ -1017,6 +1026,9 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['tier'] === null) {
             $invalidProperties[] = "'tier' can't be null";
+        }
+        if ($this->container['reason'] === null) {
+            $invalidProperties[] = "'reason' can't be null";
         }
         return $invalidProperties;
     }
@@ -1127,7 +1139,7 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets operator
      *
-     * @param string $operator An indicator of how the block compares its elements.
+     * @param string $operator The action to perform.
      *
      * @return self
      */
@@ -1951,7 +1963,7 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets program
      *
-     * @return \TalonOne\Client\Model\LoyaltyProgramBlockReference
+     * @return \TalonOne\Client\Model\UpdateTierBlock1Program
      */
     public function getProgram()
     {
@@ -1961,7 +1973,7 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets program
      *
-     * @param \TalonOne\Client\Model\LoyaltyProgramBlockReference $program The loyalty program whose balance points are deducted from.
+     * @param \TalonOne\Client\Model\UpdateTierBlock1Program $program program
      *
      * @return self
      */
@@ -1988,7 +2000,7 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets subledger
      *
-     * @param string $subledger The name of the subledger to deduct points from. Can be empty if this block deducts from the loyalty program's main ledger instead of a subledger.
+     * @param string $subledger The name of the subledger to update the tier in, if subledgers are enabled for the loyalty program. Can be empty if this block boosts the tier in the loyalty program's main ledger instead of a subledger.
      *
      * @return self
      */
@@ -2447,7 +2459,7 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets expiryDate
      *
-     * @param mixed|null $expiryDate Timestamp at which the awarded points expire. Mutually exclusive with `validityDuration`.
+     * @param mixed|null $expiryDate Expiration date of the loyalty tier boost.
      *
      * @return self
      */
@@ -2667,7 +2679,7 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets tier
      *
-     * @param \TalonOne\Client\Model\TierBlockReference $tier The tier to check for.
+     * @param \TalonOne\Client\Model\TierBlockReference $tier The tier to update.
      *
      * @return self
      */
@@ -2758,6 +2770,33 @@ class Block implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable pendingDuration cannot be null');
         }
         $this->container['pendingDuration'] = $pendingDuration;
+
+        return $this;
+    }
+
+    /**
+     * Gets reason
+     *
+     * @return string
+     */
+    public function getReason()
+    {
+        return $this->container['reason'];
+    }
+
+    /**
+     * Sets reason
+     *
+     * @param string $reason The reason for the tier update.
+     *
+     * @return self
+     */
+    public function setReason($reason)
+    {
+        if (is_null($reason)) {
+            throw new \InvalidArgumentException('non-nullable reason cannot be null');
+        }
+        $this->container['reason'] = $reason;
 
         return $this;
     }

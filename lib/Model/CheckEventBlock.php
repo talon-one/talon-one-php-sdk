@@ -275,7 +275,6 @@ class CheckEventBlock implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     public const TYPE_CHECK_EVENT = 'checkEvent';
-    public const OPERATOR_OF_TYPE = 'ofType';
     public const OPERATOR_CONNECTED_TO_SESSION = 'connectedToSession';
 
     /**
@@ -298,7 +297,6 @@ class CheckEventBlock implements ModelInterface, ArrayAccess, \JsonSerializable
     public function getOperatorAllowableValues()
     {
         return [
-            self::OPERATOR_OF_TYPE,
             self::OPERATOR_CONNECTED_TO_SESSION,
         ];
     }
@@ -381,6 +379,9 @@ class CheckEventBlock implements ModelInterface, ArrayAccess, \JsonSerializable
             );
         }
 
+        if ($this->container['eventType'] === null) {
+            $invalidProperties[] = "'eventType' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -500,7 +501,7 @@ class CheckEventBlock implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets operator
      *
-     * @param string $operator The operator applied to the event.
+     * @param string $operator The operator applied to the event. Must be `connectedToSession`.
      *
      * @return self
      */
@@ -527,7 +528,7 @@ class CheckEventBlock implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets eventType
      *
-     * @return string|null
+     * @return string
      */
     public function getEventType()
     {
@@ -537,7 +538,7 @@ class CheckEventBlock implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets eventType
      *
-     * @param string|null $eventType The event type to check against. Required for `ofType` and not allowed for `connectedToSession`.
+     * @param string $eventType The event type to check against. Required for `ofType` and not allowed for `connectedToSession`.
      *
      * @return self
      */

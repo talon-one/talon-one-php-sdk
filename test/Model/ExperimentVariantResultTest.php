@@ -107,9 +107,27 @@ class ExperimentVariantResultTest extends TestCase
     }
 
     /**
+     * Test attribute "order"
+     */
+    public function testPropertyOrder()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "isWinner"
      */
     public function testPropertyIsWinner()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "confidence"
+     */
+    public function testPropertyConfidence()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
